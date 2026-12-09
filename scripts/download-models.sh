@@ -5,8 +5,8 @@
 #
 # Roles: base (default, always on), lite (smaller alternative), ctf (rare)
 #        ocria (handwriting: OCRia-1 Q8_0 + mmproj, explicit target only)
-# Uses `huggingface-cli` when available (verifies LFS integrity); falls back
-# to curl with resume support.
+# Uses `huggingface-cli` when available (verifies LFS integrity); otherwise
+# aria2c (parallel connections) or curl/wget with resume support.
 # ============================================================================
 set -euo pipefail
 
@@ -44,12 +44,16 @@ download_one() {
     huggingface-cli download "$repo" "$file" --local-dir "$MODELS_DIR"
   else
     local url="https://huggingface.co/$repo/resolve/main/$file"
-    if command -v curl >/dev/null 2>&1; then
+    if command -v aria2c >/dev/null 2>&1; then
+      # Split the transfer across connections; -c resumes a partial file.
+      aria2c -c -x 16 -s 16 -k 1M --file-allocation=none \
+        -d "$MODELS_DIR" -o "$file" "$url"
+    elif command -v curl >/dev/null 2>&1; then
       curl -L -C - -o "$target" "$url"
     elif command -v wget >/dev/null 2>&1; then
       wget -c -O "$target" "$url"
     else
-      echo "error: need huggingface-cli, curl or wget" >&2
+      echo "error: need huggingface-cli, aria2c, curl or wget" >&2
       return 1
     fi
   fi
