@@ -12,6 +12,11 @@ retry identico, nuova conversazione pulita, contenuti multi-part, e il proxy
 (inoltro, header `X-Router-*`, pass-through degli altri endpoint) contro un
 finto llama-server.
 
+`discover` include anche i moduli nuovi: `test_examples.py` (copertura del
+dataset reale), `test_handwriting.py` (richiesta OCRia-1, alias, fence) e
+`test_ocr_verify.py` (helper del harness OCR). `./ai test`, più sotto, è lo
+smoke test col modello vero: non lo sostituisce.
+
 ## Test con modelli reali
 
 ```bash
