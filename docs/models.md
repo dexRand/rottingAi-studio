@@ -26,6 +26,19 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   tool). Con il template Qwen2.5 emette `tool_calls` validi (misurato
   2026-11-21: due chiamate su due prompt, più un giro completo con risultato).
 
+## OCR: stampa vs manoscritto
+
+- **Stampa** (default): LiteParse + **OCRia-nano** (ONNX su CPU), via
+  `./ai parse`. Ricostruisce le tabelle; le immagini restano immagini. Non è un
+  modello di llama-server, quindi non entra nel budget RAM dei ruoli.
+- **Manoscritto** (eccezione rara, opt-in): **OCRia-1** (Q8_0 ~5,2 GB + mmproj
+  f16 ~0,7 GB, licenza OpenRAIL-M modificata) in llama-server con `--mmproj`,
+  via `./ai parse <file> --handwriting`. Un solo modello alla volta: lo stack
+  attuale viene fermato, OCRia-1 caricato a ~32K di contesto (ragionamento
+  spento, uno slot), una pagina/immagine per richiesta a 300 DPI, poi il ruolo
+  precedente viene riavviato. Circa 6,5–7 GB di RAM durante lo swap; velocità
+  non ancora misurata (stima ~1–5 min per pagina su CPU).
+
 ## Modelli rimossi nel passaggio al modello unico
 
 Prima c'erano sei ruoli con cambio di modello (`coder` Qwen2.5-Coder-7B,

@@ -116,6 +116,11 @@ cp .env.example .env                # adjust ports / API key if needed
   the default model and installs the router venv. `./ai download --all` also
   fetches `base` (9B) and `ctf` (~13 GB total). Add `--ocr` to install the
   optional document OCR backend (LiteParse + OCRia-nano); it is off by default.
+- Handwriting is a rare opt-in exception: `./ai download ocria` fetches OCRia-1
+  (Q8_0 + mmproj, ~5.9 GB, modified OpenRAIL-M). `./ai parse <file> --handwriting`
+  stops the running model, transcribes each page at 300 DPI, then restores the
+  previous role (or leaves the stack stopped). PDFs need `poppler-utils`; non-PNG
+  images need Pillow. Expect roughly 1–5 min per handwritten page on CPU.
 - `./ai` alone opens the terminal agent; `./ai "prompt"` starts it with a prompt.
 
 ## Usage
@@ -141,6 +146,10 @@ cp .env.example .env                # adjust ports / API key if needed
                          .venv with Magika (+ experimental GLiClass / tf-idf)
 ./ai download [--all|<role>]
 ./ai setup [--all] [--no-router] [--ocr]
+./ai parse <file|folder> [--out DIR] [--handwriting]
+                         parse to Markdown in services/rag/docs/ (LiteParse +
+                         OCRia-nano); --handwriting swaps in OCRia-1 for fully
+                         handwritten pages (one page per request, 300 DPI)
 ./ai rag-index           rebuild the local knowledge base (services/rag/docs/)
 ./ai benchmark [role] [threads]
 ./ai upgrade [all|runtime|skills|check]
@@ -160,6 +169,11 @@ Only one runs at a time. `lite` is the default role; `base` is the heavier
 alternative, still to be confirmed with `./ai benchmark` on the target CPU.
 Models live **outside the repo** (`MODELS_DIR`, default `~/local-ai/models`);
 see `docs/models.md`.
+
+Handwriting is not a role: **OCRia-1** (Q8_0 ~5.2 GB + f16 mmproj ~0.7 GB,
+modified OpenRAIL-M) is downloaded with `./ai download ocria` and used only by
+`./ai parse --handwriting`, which swaps it in and restores the previous role
+afterwards (~6.5–7 GB RAM at 32K context).
 
 ## Router backends
 

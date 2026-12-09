@@ -116,6 +116,12 @@ cp .env.example .env                # porte / API key se serve
   anche `base` (9B) e `ctf` (~13 GB totali). Aggiungi `--ocr` per installare il
   backend OCR opzionale per i documenti (LiteParse + OCRia-nano); è disattivato
   di default.
+- La scrittura a mano è un'eccezione rara, opt-in: `./ai download ocria` scarica
+  OCRia-1 (Q8_0 + mmproj, ~5,9 GB, OpenRAIL-M modificata). `./ai parse <file>
+  --handwriting` ferma il modello attivo, trascrive ogni pagina a 300 DPI e poi
+  ripristina il ruolo precedente (o lascia lo stack fermo). I PDF richiedono
+  `poppler-utils`; le immagini non PNG richiedono Pillow. Stima ~1–5 min per
+  pagina manoscritta su CPU.
 - `./ai` da solo apre l'agente da terminale; `./ai "prompt"` lo avvia con un prompt.
 
 ## Uso
@@ -141,6 +147,10 @@ cp .env.example .env                # porte / API key se serve
                          .venv con Magika (+ GLiClass sperimentale / tf-idf)
 ./ai download [--all|<ruolo>]
 ./ai setup [--all] [--no-router] [--ocr]
+./ai parse <file|cartella> [--out DIR] [--handwriting]
+                         converte in Markdown in services/rag/docs/ (LiteParse +
+                         OCRia-nano); --handwriting usa OCRia-1 per pagine
+                         interamente manoscritte (una pagina per richiesta, 300 DPI)
 ./ai rag-index           ricostruisce la knowledge base locale (services/rag/docs/)
 ./ai benchmark [ruolo] [thread]
 ./ai upgrade [all|runtime|skills|check]
@@ -160,6 +170,11 @@ Ne gira uno alla volta. `lite` è il ruolo di default; `base` è l'alternativa
 più pesante, ancora da confermare con `./ai benchmark` sulla CPU di destinazione.
 I modelli stanno **fuori dalla repo** (`MODELS_DIR`, default `~/local-ai/models`);
 vedi `docs/models.md`.
+
+La scrittura a mano non è un ruolo: **OCRia-1** (Q8_0 ~5,2 GB + mmproj f16
+~0,7 GB, OpenRAIL-M modificata) si scarica con `./ai download ocria` e si usa
+solo con `./ai parse --handwriting`, che lo scambia col modello attivo e poi
+ripristina il ruolo precedente (~6,5–7 GB di RAM a 32K di contesto).
 
 ## Backend del router
 

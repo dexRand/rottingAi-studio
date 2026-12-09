@@ -29,6 +29,15 @@ LLAMA_LOG_FILE="$RUNTIME_DIR/llama-server.log"
 ROUTER_PID_FILE="$RUNTIME_DIR/router.pid"
 ROUTER_LOG_FILE="$RUNTIME_DIR/router.log"
 
+# Handwriting OCR (opt-in `./ai parse --handwriting`). NOT a roles.conf role:
+# scripts/start-ocria.sh starts it directly with --mmproj for the duration of a
+# swap. Model files come from `./ai download ocria` (Q8_0 only).
+OCRIA_MODEL="${OCRIA_MODEL:-OCRia-1-Q8_0.gguf}"
+OCRIA_MMPROJ="${OCRIA_MMPROJ:-mmproj-OCRia-1-f16.gguf}"
+OCRIA_ALIAS="${OCRIA_ALIAS:-ocria-1}"
+OCRIA_CTX="${OCRIA_CTX:-32768}"
+OCRIA_LOG_FILE="$RUNTIME_DIR/ocria-server.log"
+
 # Where clients connect: the router, or llama-server directly if disabled.
 if [ "$ROUTER_ENABLED" = "1" ]; then
   PUBLIC_HOST="$ROUTER_HOST"; PUBLIC_PORT="$ROUTER_PORT"
