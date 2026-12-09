@@ -174,7 +174,10 @@ def transcribe_page(
     payload = post_chat(
         f"http://127.0.0.1:{port}/v1/chat/completions", body, api_key=api_key
     )
-    return extract_markdown(payload)
+    text = extract_markdown(payload)
+    if not text.strip():
+        raise RuntimeError(f"page {image.name} transcribed to empty text")
+    return text
 
 
 _USAGE = """usage:

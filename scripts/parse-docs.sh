@@ -16,26 +16,25 @@ OUT="$REPO_DIR/services/rag/docs"
 
 # Handwriting is an opt-in exception with its own backend and model swap; the
 # printed path below (LiteParse + OCRia-nano) stays unchanged.
+# Flags are parsed in any position, so `--out DIR` and `--handwriting` work
+# whether they come before or after the file.
 hw=0
-args=()
-for a in "$@"; do
-  if [ "$a" = "--handwriting" ]; then
-    hw=1
-  else
-    args+=("$a")
-  fi
+pos=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --handwriting) hw=1; shift ;;
+    --out) OUT="$2"; shift 2 ;;
+    *) pos+=("$1"); shift ;;
+  esac
 done
+src="${pos[0]:-}"
+
 if [ "$hw" = 1 ]; then
-  if [ "${#args[@]}" -eq 0 ]; then
-    exec "$REPO_DIR/scripts/parse-handwriting.sh"
-  fi
-  exec "$REPO_DIR/scripts/parse-handwriting.sh" "${args[@]}"
+  [ -n "$src" ] || { echo "usage: ./ai parse <file|folder> --handwriting [--out DIR]" >&2; exit 2; }
+  exec "$REPO_DIR/scripts/parse-handwriting.sh" "$src" --out "$OUT"
 fi
 
-if [ "${1:-}" = "--out" ]; then
-  OUT="$2"; shift 2
-fi
-src="${1:?usage: ./ai parse <file|folder> [--out DIR]}"
+[ -n "$src" ] || { echo "usage: ./ai parse <file|folder> [--out DIR]" >&2; exit 2; }
 
 [ -x "$LIT" ] || {
   echo "liteparse non installato. Installa con:" >&2

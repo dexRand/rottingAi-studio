@@ -20,10 +20,15 @@ export PYTHONPATH="$REPO_DIR${PYTHONPATH:+:$PYTHONPATH}"
 PY="$(router_python)"
 
 OUT="$REPO_DIR/services/rag/docs"
-if [ "${1:-}" = "--out" ]; then
-  OUT="$2"; shift 2
-fi
-src="${1:?usage: ./ai parse <file|folder> --handwriting [--out DIR]}"
+pos=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --out) OUT="$2"; shift 2 ;;
+    *) pos+=("$1"); shift ;;
+  esac
+done
+src="${pos[0]:-}"
+[ -n "$src" ] || { echo "usage: ./ai parse <file|folder> --handwriting [--out DIR]" >&2; exit 2; }
 
 [ -e "$src" ] || { echo "not found: $src" >&2; exit 1; }
 mkdir -p "$OUT"

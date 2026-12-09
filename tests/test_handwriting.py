@@ -7,8 +7,10 @@ from __future__ import annotations
 import base64
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -129,6 +131,21 @@ class ExtractMarkdownTests(unittest.TestCase):
     def test_missing_text_raises(self) -> None:
         with self.assertRaises(ValueError):
             handwriting.extract_markdown({"choices": [{"message": {}}]})
+
+
+class TranscribeTests(unittest.TestCase):
+    def test_empty_transcription_raises(self) -> None:
+        # A page the model transcribes to nothing must fail, not pass silently.
+        with tempfile.NamedTemporaryFile(suffix=".png") as f:
+            f.write(PNG_BYTES)
+            f.flush()
+            with mock.patch.object(
+                handwriting,
+                "post_chat",
+                return_value={"choices": [{"message": {"content": ""}}]},
+            ):
+                with self.assertRaises(RuntimeError):
+                    handwriting.transcribe_page(Path(f.name))
 
 
 if __name__ == "__main__":
