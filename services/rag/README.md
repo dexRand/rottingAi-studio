@@ -56,3 +56,11 @@ template di tool-calling del ruolo (`config/llama.cpp/qwen3.5-kv-stable.jinja` p
    corrispondente al documento.
 
 **Stato:** implementato (v1, solo BM25/lessicale).
+
+## Verifica OCR (2026-12-09)
+
+`scripts/test-ocr.sh` copre parse (LiteParse + OCRia-nano) → `rag-index` →
+`kb_search` sulle fixture in `tests/fixtures/ocr/`: entrambi i marker tornano
+con il file di origine. Picco RSS del parse: **~307 MB** (misurato con
+`getrusage`; `/usr/bin/time` non è più necessario). La verifica del percorso
+manoscritto (OCRia-1) è separata e richiede `./ai download ocria`.

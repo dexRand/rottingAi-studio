@@ -46,8 +46,17 @@ echo "== parse fixtures ($FIXTURE_DIR)"
 if [ -x /usr/bin/time ]; then
   /usr/bin/time -v "$REPO_DIR/ai" parse "$FIXTURE_DIR" 2>"$TIME_LOG"
 else
-  echo "warning: /usr/bin/time not found; peak RSS unavailable" >&2
-  "$REPO_DIR/ai" parse "$FIXTURE_DIR"
+  echo "warning: /usr/bin/time not found; measuring peak RSS with getrusage" >&2
+  "$PY" - "$REPO_DIR/ai" "$FIXTURE_DIR" >"$TIME_LOG" <<'PY'
+import resource
+import subprocess
+import sys
+
+proc = subprocess.run([sys.argv[1], "parse", sys.argv[2]], check=False)
+peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+print(f"Maximum resident set size (kbytes): {peak}")
+raise SystemExit(proc.returncode)
+PY
 fi
 
 RSS_KB="$("$PY" - "$TIME_LOG" <<'PY'
