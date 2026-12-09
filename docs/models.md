@@ -35,9 +35,15 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   f16 ~0,7 GB, licenza OpenRAIL-M modificata) in llama-server con `--mmproj`,
   via `./ai parse <file> --handwriting`. Un solo modello alla volta: lo stack
   attuale viene fermato, OCRia-1 caricato a ~32K di contesto (ragionamento
-  spento, uno slot), una pagina/immagine per richiesta a 300 DPI, poi il ruolo
-  precedente viene riavviato. Circa 6,5–7 GB di RAM durante lo swap; velocità
-  non ancora misurata (stima ~1–5 min per pagina su CPU).
+  spento, uno slot, `-fa on` come da model card), una pagina/immagine per
+  richiesta a 300 DPI, poi il ruolo precedente viene riavviato. Circa 6,5–7 GB
+  di RAM durante lo swap; velocità non ancora misurata (stima ~1–5 min per
+  pagina su CPU).
+- **Versione minima di llama.cpp**: OCRia-1 è un `qwen35` ibrido (SSM+attention)
+  e il GGUF usa i tensori fusi `ssm_beta_alpha`. Serve una build con il merge
+  dei tensori qwen3.5 (`llama.cpp` >= `33aeb17`, 2026-11-24); con build
+  precedenti il caricamento fallisce con
+  `tensor 'blk.0.ssm_beta.weight' not found`.
 
 ## Modelli rimossi nel passaggio al modello unico
 

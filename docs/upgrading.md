@@ -14,11 +14,26 @@
 | Componente | Come | Frequenza |
 |---|---|---|
 | **Repo** (script, config, docs) | `git pull` (via `upgrade`) | quando serve |
-| **llama.cpp** | `upgrade runtime` (git pull + `cmake --build`) | spesso (release frequenti con speedup CPU) |
+| **llama.cpp** | `upgrade runtime` (git pull + `cmake --build`) | spesso (release frequenti con speedup CPU); **>= 2026-11-24 per OCRia-1** |
 | **Skill addyosmani** | `upgrade skills` (ri-clona e ricopia `skills/` + `references/`) | quando serve |
 | **Skill custom** (`local-ai`, `arch-sysadmin`) | manuale (sono tue, non toccate da `skills`) | quando vuoi |
 | **find-skills** | `npx skills update` o ri-copia da vercel-labs/skills | raro |
 | **Modelli** | manuale (vedi sotto) | quando esce un modello/quant migliore |
+
+## Versione minima per OCRia-1 (manoscritto)
+
+OCRia-1 è un `qwen35` ibrido (SSM + attention) e il suo GGUF usa i tensori fusi
+`ssm_beta_alpha`. Serve una build di llama.cpp con il merge dei tensori qwen3.5
+(**>= `33aeb17`, 2026-11-24**). Con una build precedente il caricamento fallisce
+con:
+
+```
+error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found
+```
+
+Rimedio: `./ai upgrade runtime` (fetch + rebuild). Se il clone è fermo su un
+commit pinnato in detached HEAD, `upgrade runtime` torna su `master` prima del
+pull, altrimenti `git pull` non farebbe nulla.
 
 ## Aggiornare i modelli (manuale, voluto)
 

@@ -40,7 +40,7 @@ THREADS_OCRIA="${THREADS_OCRIA:-${THREADS:-4}}"
 
 echo "== starting OCRia-1 ($OCRIA_ALIAS) on http://127.0.0.1:$LLAMA_PORT (internal)"
 echo "   model:  $OCRIA_MODEL ($(du -h "$MODEL_PATH" | cut -f1)) + $OCRIA_MMPROJ ($(du -h "$MMPROJ_PATH" | cut -f1))"
-echo "   ctx:    $OCRIA_CTX   threads: $THREADS_OCRIA   reasoning: off   slots: 1"
+echo "   ctx:    $OCRIA_CTX   threads: $THREADS_OCRIA   reasoning: off   flash-attn: on   slots: 1"
 
 nohup "$LLAMA_SERVER" \
   --model "$MODEL_PATH" \
@@ -52,6 +52,7 @@ nohup "$LLAMA_SERVER" \
   --threads "$THREADS_OCRIA" \
   --jinja \
   --reasoning off \
+  -fa on \
   --parallel 1 \
   --cache-ram "${LLAMA_CACHE_RAM:-1024}" \
   "${API_KEY_ARGS[@]}" \

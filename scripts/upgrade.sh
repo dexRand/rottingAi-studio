@@ -26,6 +26,17 @@ repo_pull() {
 runtime_upgrade() {
   echo "== llama.cpp runtime"
   if [ -d "$REPO_DIR/llama.cpp/.git" ]; then
+    # A pinned build (e.g. the OCRia-1 model-card commit) leaves the clone on a
+    # detached HEAD, where `git pull` silently does nothing. Switch back to
+    # master before updating; pin again after the build if you need to.
+    local current
+    current="$(git -C "$REPO_DIR/llama.cpp" rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)"
+    if [ "$current" = "HEAD" ]; then
+      echo "   detached HEAD at $(git -C "$REPO_DIR/llama.cpp" rev-parse --short HEAD); switching to master"
+      git -C "$REPO_DIR/llama.cpp" fetch origin --quiet || true
+      git -C "$REPO_DIR/llama.cpp" checkout master 2>/dev/null \
+        || git -C "$REPO_DIR/llama.cpp" checkout -B master origin/master
+    fi
     git -C "$REPO_DIR/llama.cpp" pull --ff-only || true
     if [ -d "$REPO_DIR/llama.cpp/build" ]; then
       cmake --build "$REPO_DIR/llama.cpp/build" -j"$(nproc)"

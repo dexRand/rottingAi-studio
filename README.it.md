@@ -115,13 +115,18 @@ cp .env.example .env                # porte / API key se serve
   modello di default e installa il venv del router. `./ai download --all` scarica
   anche `base` (9B) e `ctf` (~13 GB totali). Aggiungi `--ocr` per installare il
   backend OCR opzionale per i documenti (LiteParse + OCRia-nano); è disattivato
-  di default.
+  di default. I download usano `huggingface-cli` se presente, altrimenti
+  `aria2c` (16 connessioni in parallelo) o curl/wget, sempre con resume.
 - La scrittura a mano è un'eccezione rara, opt-in: `./ai download ocria` scarica
   OCRia-1 (Q8_0 + mmproj, ~5,9 GB, OpenRAIL-M modificata). `./ai parse <file>
   --handwriting` ferma il modello attivo, trascrive ogni pagina a 300 DPI e poi
   ripristina il ruolo precedente (o lascia lo stack fermo). I PDF richiedono
   `poppler-utils`; le immagini non PNG richiedono Pillow. Stima ~1–5 min per
   pagina manoscritta su CPU.
+- OCRia-1 richiede una build di llama.cpp del **24 novembre 2026 o successiva**
+  (usa i tensori SSM fusi di qwen3.5). Una build precedente fallisce con
+  `tensor 'blk.0.ssm_beta.weight' not found`; esegui `./ai upgrade runtime` per
+  aggiornare e ricompilare.
 - `./ai` da solo apre l'agente da terminale; `./ai "prompt"` lo avvia con un prompt.
 
 ## Uso
