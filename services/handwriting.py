@@ -29,6 +29,11 @@ MMPROJ_FILE = "mmproj-OCRia-1-f16.gguf"
 ALIAS = "ocria-1"
 
 DEFAULT_DPI = 300
+
+# The model card uses num_predict 24576 at ctx 32768. llama.cpp clamps the
+# request to the context left after the page image; a very dense page can hit
+# that limit and lose the tail of the transcription. Raise OCRIA_CTX if needed.
+MAX_OUTPUT_TOKENS = 24576
 _PROMPT_FILE = Path(__file__).resolve().parent.parent / "config" / "ocria-prompt.txt"
 _FALLBACK_PROMPT = (
     "Transcribe this page to Markdown. Keep the reading order, headings, lists "
@@ -77,7 +82,7 @@ def build_chat_request(
             },
         ],
         "temperature": 0,
-        "max_tokens": 24576,
+        "max_tokens": MAX_OUTPUT_TOKENS,
         "chat_template_kwargs": {"enable_thinking": False},
     }
 

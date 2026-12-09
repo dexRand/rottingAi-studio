@@ -59,7 +59,7 @@ class RequestBuilderTests(unittest.TestCase):
     def test_greedy_decoding_and_thinking_off(self) -> None:
         request = handwriting.build_chat_request(PNG_BYTES)
         self.assertEqual(request["temperature"], 0)
-        self.assertEqual(request["max_tokens"], 24576)
+        self.assertEqual(request["max_tokens"], handwriting.MAX_OUTPUT_TOKENS)
         self.assertEqual(request["chat_template_kwargs"], {"enable_thinking": False})
 
 

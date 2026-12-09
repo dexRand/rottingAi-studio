@@ -42,6 +42,9 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   di contesto. La trascrizione è usabile ma non perfetta sul corsivo
   ottocentesco (errori su nomi e parole rare). Verifica locale:
   `scripts/test-handwriting.sh` (fixture in `tests/fixtures/ocr/`).
+  Il modello usa `max_tokens=24576` come il model card: con 32K e una pagina
+  molto densa il server taglia l'output al contesto residuo. Se succede, alzare
+  `OCRIA_CTX` (più RAM) o spezzare la pagina.
 - **Versione minima di llama.cpp**: OCRia-1 è un `qwen35` ibrido (SSM+attention)
   e il GGUF usa i tensori fusi `ssm_beta_alpha`. Serve una build con il merge
   dei tensori qwen3.5 (`llama.cpp` >= `33aeb17`, 2026-11-24); con build
