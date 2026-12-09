@@ -6,6 +6,7 @@
 ./scripts/ai upgrade            # repo + llama.cpp + skills (il solito)
 ./scripts/ai upgrade check      # mostra versioni/stato (nessuna modifica)
 ./scripts/ai upgrade runtime    # ricompila solo llama.cpp
+UPGRADE_YES=1 ./scripts/ai upgrade runtime   # unpin senza prompt (script/CI)
 ./scripts/ai upgrade skills     # ri-sincronizza le skill addyosmani
 ```
 
@@ -32,8 +33,10 @@ error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found
 ```
 
 Rimedio: `./ai upgrade runtime` (fetch + rebuild). Se il clone è fermo su un
-commit pinnato in detached HEAD, `upgrade runtime` torna su `master` prima del
-pull, altrimenti `git pull` non farebbe nulla.
+commit pinnato in detached HEAD, `upgrade` **avvisa e chiede conferma** prima di
+passare a `master`; in un contesto non interattivo serve `UPGRADE_YES=1`.
+Fetch/pull falliti ora sono errori, non vengono nascosti con `|| true`. Dopo
+l'aggiornamento, se usi OCRia-1, ri-pinna un commit noto-buono e ricompila.
 
 ## Aggiornare i modelli (manuale, voluto)
 

@@ -26,21 +26,44 @@ repo_pull() {
 runtime_upgrade() {
   echo "== llama.cpp runtime"
   if [ -d "$REPO_DIR/llama.cpp/.git" ]; then
-    # A pinned build (e.g. the OCRia-1 model-card commit) leaves the clone on a
-    # detached HEAD, where `git pull` silently does nothing. Switch back to
-    # master before updating; pin again after the build if you need to.
-    local current
+    local current commit
     current="$(git -C "$REPO_DIR/llama.cpp" rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)"
+    commit="$(git -C "$REPO_DIR/llama.cpp" rev-parse --short HEAD 2>/dev/null || echo unknown)"
     if [ "$current" = "HEAD" ]; then
-      echo "   detached HEAD at $(git -C "$REPO_DIR/llama.cpp" rev-parse --short HEAD); switching to master"
-      git -C "$REPO_DIR/llama.cpp" fetch origin --quiet || true
-      git -C "$REPO_DIR/llama.cpp" checkout master 2>/dev/null \
-        || git -C "$REPO_DIR/llama.cpp" checkout -B master origin/master
+      echo "   warning: llama.cpp is pinned at $commit (detached HEAD)."
+      echo "   Updating it moves the clone to master and drops the pin."
+      if [ "${UPGRADE_YES:-0}" != "1" ]; then
+        if [ -t 0 ]; then
+          read -r -p "   Continue? [y/N] " reply
+          case "$reply" in
+            y|Y|yes|YES) ;;
+            *) echo "   skipped; the pinned build is untouched."; return 0 ;;
+          esac
+        else
+          echo "   skipped: non-interactive. Set UPGRADE_YES=1 to confirm."
+          return 0
+        fi
+      fi
+      if ! git -C "$REPO_DIR/llama.cpp" fetch origin; then
+        echo "   error: git fetch failed; the pinned build is untouched." >&2
+        return 1
+      fi
+      if ! git -C "$REPO_DIR/llama.cpp" checkout master 2>/dev/null; then
+        git -C "$REPO_DIR/llama.cpp" checkout -b master origin/master || {
+          echo "   error: could not check out master; the pinned build is untouched." >&2
+          return 1
+        }
+      fi
+      current="master"
     fi
-    git -C "$REPO_DIR/llama.cpp" pull --ff-only || true
+    if ! git -C "$REPO_DIR/llama.cpp" pull --ff-only; then
+      echo "   error: git pull failed; llama.cpp left at $current." >&2
+      return 1
+    fi
     if [ -d "$REPO_DIR/llama.cpp/build" ]; then
       cmake --build "$REPO_DIR/llama.cpp/build" -j"$(nproc)"
       echo "   rebuilt -> llama.cpp/build/bin/"
+      echo "   note: if you use OCRia-1, re-pin a known-good commit and rebuild."
     else
       echo "   no build dir; run: ./scripts/install.sh native"
     fi
@@ -71,7 +94,7 @@ check() {
   git -C "$REPO_DIR" log --oneline -1
   echo "== runtime"
   if [ -d "$REPO_DIR/llama.cpp/.git" ]; then
-    echo "   llama.cpp commit: $(git -C "$REPO_DIR/llama.cpp" rev-parse --short HEAD 2>/dev/null)"
+    echo "   llama.cpp commit: $(git -C "$REPO_DIR/llama.cpp" rev-parse --short HEAD 2>/dev/null) ($(git -C "$REPO_DIR/llama.cpp" rev-parse --abbrev-ref HEAD 2>/dev/null))"
   fi
   if command -v llama-server >/dev/null 2>&1; then
     echo "   llama-server: $(command -v llama-server)"
