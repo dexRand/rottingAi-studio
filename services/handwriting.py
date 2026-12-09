@@ -29,10 +29,25 @@ MMPROJ_FILE = "mmproj-OCRia-1-f16.gguf"
 ALIAS = "ocria-1"
 
 DEFAULT_DPI = 300
-DEFAULT_PROMPT = (
+_PROMPT_FILE = Path(__file__).resolve().parent.parent / "config" / "ocria-prompt.txt"
+_FALLBACK_PROMPT = (
     "Transcribe this page to Markdown. Keep the reading order, headings, lists "
     "and tables. Output only the Markdown, no commentary."
 )
+
+
+def load_system_prompt(path: Path = _PROMPT_FILE) -> str:
+    """Read the OCRia-1 system prompt; fall back to a short instruction."""
+    try:
+        text = path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return _FALLBACK_PROMPT
+    return text or _FALLBACK_PROMPT
+
+
+# The model card ships this prompt as the system message. It is part of the
+# model's expected format (tables, charts, page furniture), so keep it aligned.
+DEFAULT_PROMPT = load_system_prompt()
 
 # roles.conf defines <ROLE>_ALIAS for these; OCRia is deliberately NOT a role.
 ROLE_NAMES = ("base", "lite", "ctf")
@@ -46,10 +61,11 @@ def build_chat_request(
     *,
     mime: str = "image/png",
 ) -> dict:
-    """Build the OpenAI-compatible body for one page (image + text parts)."""
+    """Build the OpenAI-compatible body for one page (system + image only)."""
     encoded = base64.b64encode(image_png).decode("ascii")
     return {
         "messages": [
+            {"role": "system", "content": prompt},
             {
                 "role": "user",
                 "content": [
@@ -57,10 +73,12 @@ def build_chat_request(
                         "type": "image_url",
                         "image_url": {"url": f"data:{mime};base64,{encoded}"},
                     },
-                    {"type": "text", "text": prompt},
                 ],
-            }
-        ]
+            },
+        ],
+        "temperature": 0,
+        "max_tokens": 24576,
+        "chat_template_kwargs": {"enable_thinking": False},
     }
 
 
@@ -87,6 +105,18 @@ def alias_to_role(alias: str | None, aliases: Mapping[str, str]) -> str | None:
     return aliases.get(alias)
 
 
+def _strip_outer_fence(text: str) -> str:
+    """Drop a ```markdown ... ``` wrapper around the whole transcription."""
+    lines = text.strip().splitlines()
+    if (
+        len(lines) >= 2
+        and lines[0].strip().lower() in ("```", "```markdown", "```md")
+        and lines[-1].strip() == "```"
+    ):
+        return "\n".join(lines[1:-1]).strip()
+    return text
+
+
 def extract_markdown(payload: Mapping) -> str:
     """Extract ``choices[0].message.content`` from a chat-completions reply."""
     choices = payload.get("choices") or []
@@ -95,14 +125,14 @@ def extract_markdown(payload: Mapping) -> str:
     message = choices[0].get("message") or {}
     content = message.get("content")
     if isinstance(content, str):
-        return content
+        return _strip_outer_fence(content)
     if isinstance(content, list):
         parts = [
             part.get("text", "")
             for part in content
             if isinstance(part, dict) and part.get("type") in (None, "text")
         ]
-        return "".join(parts)
+        return _strip_outer_fence("".join(parts))
     raise ValueError("response has no textual content")
 
 

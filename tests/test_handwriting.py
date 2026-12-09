@@ -20,18 +20,18 @@ PNG_BYTES = b"\x89PNG\r\n\x1a\nfake-page"
 
 
 class RequestBuilderTests(unittest.TestCase):
-    def test_image_then_text_parts(self) -> None:
+    def test_system_prompt_and_image_only(self) -> None:
         request = handwriting.build_chat_request(PNG_BYTES)
 
-        message = request["messages"][0]
-        self.assertEqual(message["role"], "user")
-        image, text = message["content"]
-        self.assertEqual(image["type"], "image_url")
-        self.assertEqual(text, {"type": "text", "text": handwriting.DEFAULT_PROMPT})
+        system, user = request["messages"]
+        self.assertEqual(system, {"role": "system", "content": handwriting.DEFAULT_PROMPT})
+        self.assertEqual(user["role"], "user")
+        self.assertEqual(len(user["content"]), 1)
+        self.assertEqual(user["content"][0]["type"], "image_url")
 
     def test_png_is_base64_encoded_as_data_url(self) -> None:
         request = handwriting.build_chat_request(PNG_BYTES)
-        url = request["messages"][0]["content"][0]["image_url"]["url"]
+        url = request["messages"][1]["content"][0]["image_url"]["url"]
 
         self.assertTrue(url.startswith("data:image/png;base64,"))
         self.assertEqual(base64.b64decode(url.split(",", 1)[1]), PNG_BYTES)
@@ -40,23 +40,27 @@ class RequestBuilderTests(unittest.TestCase):
         request = handwriting.build_chat_request(
             PNG_BYTES, "transcribe", mime="image/jpeg"
         )
-        content = request["messages"][0]["content"]
 
-        self.assertTrue(
-            content[0]["image_url"]["url"].startswith("data:image/jpeg;base64,")
-        )
-        self.assertEqual(content[1]["text"], "transcribe")
+        self.assertEqual(request["messages"][0]["content"], "transcribe")
+        url = request["messages"][1]["content"][0]["image_url"]["url"]
+        self.assertTrue(url.startswith("data:image/jpeg;base64,"))
 
     def test_body_is_json_serializable(self) -> None:
         request = handwriting.build_chat_request(PNG_BYTES)
         self.assertIsInstance(json.dumps(request), str)
 
     def test_one_image_per_request(self) -> None:
-        content = handwriting.build_chat_request(PNG_BYTES)["messages"][0]["content"]
+        content = handwriting.build_chat_request(PNG_BYTES)["messages"][1]["content"]
         images = [part for part in content if part["type"] == "image_url"]
         texts = [part for part in content if part["type"] == "text"]
         self.assertEqual(len(images), 1)
-        self.assertEqual(len(texts), 1)
+        self.assertEqual(len(texts), 0)
+
+    def test_greedy_decoding_and_thinking_off(self) -> None:
+        request = handwriting.build_chat_request(PNG_BYTES)
+        self.assertEqual(request["temperature"], 0)
+        self.assertEqual(request["max_tokens"], 24576)
+        self.assertEqual(request["chat_template_kwargs"], {"enable_thinking": False})
 
 
 class AliasCaptureTests(unittest.TestCase):
@@ -121,6 +125,14 @@ class ExtractMarkdownTests(unittest.TestCase):
             ]
         }
         self.assertEqual(handwriting.extract_markdown(payload), "# Title\nbody")
+
+    def test_whole_page_markdown_fence_is_stripped(self) -> None:
+        payload = {"choices": [{"message": {"content": "```markdown\n# Title\nbody\n```"}}]}
+        self.assertEqual(handwriting.extract_markdown(payload), "# Title\nbody")
+
+    def test_non_markdown_fence_is_kept(self) -> None:
+        payload = {"choices": [{"message": {"content": "```python\nprint(1)\n```"}}]}
+        self.assertEqual(handwriting.extract_markdown(payload), "```python\nprint(1)\n```")
 
     def test_missing_choices_raises(self) -> None:
         with self.assertRaises(ValueError):

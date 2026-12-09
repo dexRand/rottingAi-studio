@@ -63,4 +63,7 @@ template di tool-calling del ruolo (`config/llama.cpp/qwen3.5-kv-stable.jinja` p
 `kb_search` sulle fixture in `tests/fixtures/ocr/`: entrambi i marker tornano
 con il file di origine. Picco RSS del parse: **~307 MB** (misurato con
 `getrusage`; `/usr/bin/time` non è più necessario). La verifica del percorso
-manoscritto (OCRia-1) è separata e richiede `./ai download ocria`.
+manoscritto (OCRia-1) è separata e richiede `./ai download ocria` + una build
+di llama.cpp >= `33aeb17`. Provato il 2026-12-09 su una lettera italiana del
+1853 e una nota inglese del 1918: trascrizione usabile, ~4–7 min per pagina
+(swap incluso) e ~7,2 GB di RAM di picco.

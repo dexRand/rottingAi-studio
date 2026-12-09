@@ -36,9 +36,11 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   via `./ai parse <file> --handwriting`. Un solo modello alla volta: lo stack
   attuale viene fermato, OCRia-1 caricato a ~32K di contesto (ragionamento
   spento, uno slot, `-fa on` come da model card), una pagina/immagine per
-  richiesta a 300 DPI, poi il ruolo precedente viene riavviato. Circa 6,5–7 GB
-  di RAM durante lo swap; velocità non ancora misurata (stima ~1–5 min per
-  pagina su CPU).
+  richiesta a 300 DPI, poi il ruolo precedente viene riavviato. Misurato il
+  2026-12-09 su 8 thread CPU, swap incluso: **~4 min** per una nota breve,
+  **~7 min** per una lettera manoscritta densa, picco **~7,2 GB di RAM** a 32K
+  di contesto. La trascrizione è usabile ma non perfetta sul corsivo
+  ottocentesco (errori su nomi e parole rare).
 - **Versione minima di llama.cpp**: OCRia-1 è un `qwen35` ibrido (SSM+attention)
   e il GGUF usa i tensori fusi `ssm_beta_alpha`. Serve una build con il merge
   dei tensori qwen3.5 (`llama.cpp` >= `33aeb17`, 2026-11-24); con build

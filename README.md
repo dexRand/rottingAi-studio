@@ -120,7 +120,8 @@ cp .env.example .env                # adjust ports / API key if needed
   (Q8_0 + mmproj, ~5.9 GB, modified OpenRAIL-M). `./ai parse <file> --handwriting`
   stops the running model, transcribes each page at 300 DPI, then restores the
   previous role (or leaves the stack stopped). PDFs need `poppler-utils`; non-PNG
-  images need Pillow. Expect roughly 1–5 min per handwritten page on CPU.
+  images need Pillow. Measured on 8 CPU threads (swap included): ~4 min for a
+  short note, ~7 min for a dense handwritten letter, ~7.2 GB peak RAM at 32K.
 - OCRia-1 needs a llama.cpp build from **2026-11-24 or newer** (it uses the
   merged qwen3.5 SSM tensors). An older checkout fails with
   `tensor 'blk.0.ssm_beta.weight' not found`; run `./ai upgrade runtime` to
