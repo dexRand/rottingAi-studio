@@ -6,12 +6,31 @@
 #
 #   ./ai parse <file|folder>          → writes <name>.md into services/rag/docs/
 #   ./ai parse <file|folder> --out DIR
+#   ./ai parse <file|folder> --handwriting   → opt-in OCRia-1 swap (handwriting)
 # ============================================================================
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LIT="${LIT_BIN:-$REPO_DIR/.venv/bin/lit}"
 OUT="$REPO_DIR/services/rag/docs"
+
+# Handwriting is an opt-in exception with its own backend and model swap; the
+# printed path below (LiteParse + OCRia-nano) stays unchanged.
+hw=0
+args=()
+for a in "$@"; do
+  if [ "$a" = "--handwriting" ]; then
+    hw=1
+  else
+    args+=("$a")
+  fi
+done
+if [ "$hw" = 1 ]; then
+  if [ "${#args[@]}" -eq 0 ]; then
+    exec "$REPO_DIR/scripts/parse-handwriting.sh"
+  fi
+  exec "$REPO_DIR/scripts/parse-handwriting.sh" "${args[@]}"
+fi
 
 if [ "${1:-}" = "--out" ]; then
   OUT="$2"; shift 2
