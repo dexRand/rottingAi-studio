@@ -26,6 +26,27 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   tool). Con il template Qwen2.5 emette `tool_calls` validi (misurato
   2026-11-21: due chiamate su due prompt, più un giro completo con risultato).
 
+## Valutazione DeepHat-V1-7B (2026-12-09: non adottato)
+
+`DeepHat/DeepHat-V1-7B` (Apache-2.0, ex WhiteRabbitNeo V3, stessa base
+Qwen2.5-Coder-7B) è stato provato come sostituto del modello `ctf`. Misurato
+sulla stessa macchina (i5-8350U, 4 thread, template
+`config/llama.cpp/qwen2.5-tools.jinja`):
+
+| Aspetto | WhiteRabbitNeo-2.5 | DeepHat-V1-7B |
+|---|---|---|
+| `pp512` / `tg128` (llama-bench) | 12,66 / 3,85 t/s | 12,59 / **4,34** t/s |
+| Tool calling (OpenAI `tool_calls`) | **ok** | **FAIL**: emette XML `<request><function-call>` come testo |
+| 12 prompt CTF con add-on `ctf-triage` | segue il prompt | spesso **ripete l'add-on** invece di rispondere |
+| Prompt CTF senza add-on | risposte variabili, a volte inventa flag | più strutturato, ma non basta |
+
+Decisione: **tenere WhiteRabbitNeo-2.5**. DeepHat è leggermente più veloce in
+generazione, ma rompe il tool calling (agente `ai` e MCP) e non gestisce bene
+l'add-on iniettato dal router; non è un drop-in. Nessun cambio a
+`roles.conf`/`scripts/download-models.sh`. Rivalutare solo se esce un template o
+un parser che produca `tool_calls` standard, o se cambia l'iniezione degli
+add-on.
+
 ## OCR: stampa vs manoscritto
 
 - **Stampa** (default): LiteParse + **OCRia-nano** (ONNX su CPU), via
