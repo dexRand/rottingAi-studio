@@ -116,8 +116,6 @@ cp .env.example .env                # adjust ports / API key if needed
   the default model and installs the router venv. `./ai download --all` also
   fetches `base` (9B) and `ctf` (~13 GB total). Add `--ocr` to install the
   optional document OCR backend (LiteParse + OCRia-nano); it is off by default.
-  Downloads use `huggingface-cli` when installed, otherwise `aria2c` (16
-  parallel connections) or curl/wget, always with resume.
 - Handwriting is a rare opt-in exception: `./ai download ocria` fetches OCRia-1
   (Q8_0 + mmproj, ~5.9 GB, modified OpenRAIL-M). `./ai parse <file> --handwriting`
   stops the running model, transcribes each page at 300 DPI, then restores the

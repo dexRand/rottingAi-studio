@@ -115,8 +115,7 @@ cp .env.example .env                # porte / API key se serve
   modello di default e installa il venv del router. `./ai download --all` scarica
   anche `base` (9B) e `ctf` (~13 GB totali). Aggiungi `--ocr` per installare il
   backend OCR opzionale per i documenti (LiteParse + OCRia-nano); è disattivato
-  di default. I download usano `huggingface-cli` se presente, altrimenti
-  `aria2c` (16 connessioni in parallelo) o curl/wget, sempre con resume.
+  di default.
 - La scrittura a mano è un'eccezione rara, opt-in: `./ai download ocria` scarica
   OCRia-1 (Q8_0 + mmproj, ~5,9 GB, OpenRAIL-M modificata). `./ai parse <file>
   --handwriting` ferma il modello attivo, trascrive ogni pagina a 300 DPI e poi
