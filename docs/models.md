@@ -37,7 +37,8 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   attuale viene fermato, OCRia-1 caricato a ~32K di contesto (ragionamento
   spento, uno slot, `-fa on` come da model card), una pagina/immagine per
   richiesta a 300 DPI, poi il ruolo precedente viene riavviato. Misurato il
-  2026-12-09 su 4 thread CPU (default `THREADS_OCRIA=4`), swap incluso:
+  2026-12-09 su 4 thread CPU (default `THREADS_OCRIA=4`; log del server:
+  `llama threadpool init, n_threads = 4`), swap incluso:
   **~4 min** per una nota breve,
   **~7 min** per una lettera manoscritta densa, picco **~7,2 GB di RAM** a 32K
   di contesto. Con `THREADS_OCRIA=8` i tempi possono scendere, ma non è stato
