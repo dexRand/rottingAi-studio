@@ -120,9 +120,9 @@ cp .env.example .env                # porte / API key se serve
   OCRia-1 (Q8_0 5,16 GB + mmproj 0,67 GB, ~5,8 GB totali, OpenRAIL-M modificata). `./ai parse <file>
   --handwriting` ferma il modello attivo, trascrive ogni pagina a 300 DPI e poi
   ripristina il ruolo precedente (o lascia lo stack fermo). I PDF richiedono
-  `poppler-utils`; le immagini non PNG richiedono Pillow. Misurato su 8 thread
-  CPU (swap incluso): ~4 min per una nota breve, ~7 min per una lettera
-  manoscritta densa, ~7,2 GB di RAM di picco a 32K. Verifica locale:
+  `poppler-utils`; le immagini non PNG richiedono Pillow. Misurato su 4 thread
+  CPU (default `THREADS_OCRIA=4`, swap incluso): ~4 min per una nota breve,
+  ~7 min per una lettera manoscritta densa, ~7,2 GB di RAM di picco a 32K. Verifica locale:
   `scripts/test-handwriting.sh`.
 - OCRia-1 richiede una build di llama.cpp del **24 novembre 2026 o successiva**
   (usa i tensori SSM fusi di qwen3.5). Una build precedente fallisce con
