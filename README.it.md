@@ -113,7 +113,9 @@ cp .env.example .env                # porte / API key se serve
 
 - `./ai setup` è la scorciatoia: controlla il binario `llama-server`, scarica il
   modello di default e installa il venv del router. `./ai download --all` scarica
-  anche `base` (9B) e `ctf` (~13 GB totali).
+  anche `base` (9B) e `ctf` (~13 GB totali). Aggiungi `--ocr` per installare il
+  backend OCR opzionale per i documenti (LiteParse + OCRia-nano); è disattivato
+  di default.
 - `./ai` da solo apre l'agente da terminale; `./ai "prompt"` lo avvia con un prompt.
 
 ## Uso
@@ -138,7 +140,7 @@ cp .env.example .env                # porte / API key se serve
 ./ai router-install [--gliclass] [--tfidf]
                          .venv con Magika (+ GLiClass sperimentale / tf-idf)
 ./ai download [--all|<ruolo>]
-./ai setup [--all] [--no-router]
+./ai setup [--all] [--no-router] [--ocr]
 ./ai rag-index           ricostruisce la knowledge base locale (services/rag/docs/)
 ./ai benchmark [ruolo] [thread]
 ./ai upgrade [all|runtime|skills|check]
