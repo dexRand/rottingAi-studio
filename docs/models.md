@@ -40,7 +40,8 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   2026-12-09 su 8 thread CPU, swap incluso: **~4 min** per una nota breve,
   **~7 min** per una lettera manoscritta densa, picco **~7,2 GB di RAM** a 32K
   di contesto. La trascrizione è usabile ma non perfetta sul corsivo
-  ottocentesco (errori su nomi e parole rare).
+  ottocentesco (errori su nomi e parole rare). Verifica locale:
+  `scripts/test-handwriting.sh` (fixture in `tests/fixtures/ocr/`).
 - **Versione minima di llama.cpp**: OCRia-1 è un `qwen35` ibrido (SSM+attention)
   e il GGUF usa i tensori fusi `ssm_beta_alpha`. Serve una build con il merge
   dei tensori qwen3.5 (`llama.cpp` >= `33aeb17`, 2026-11-24); con build

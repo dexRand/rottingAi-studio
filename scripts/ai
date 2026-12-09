@@ -89,6 +89,7 @@ Usage: ./ai                 chat with the local agent in a NEW terminal window (
 
 Roles: base (default, always on) | lite (smaller alternative) | ctf (rare exception)
 Handwriting: OCRia-1 via ./ai parse <file> --handwriting (opt-in swap, not a role)
+  verify: scripts/test-ocr.sh (printed) | scripts/test-handwriting.sh (handwriting)
 EOF
 }
 

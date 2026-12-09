@@ -18,7 +18,12 @@ finto llama-server.
 ./ai test                 # skill + config + registro + smoke test per ruolo
 ./ai test --skills-only   # solo controlli statici
 ./ai route-eval -v        # accuratezza del router su router/examples/smoke.jsonl
+./scripts/test-ocr.sh           # OCR stampa: parse -> rag-index -> kb_search
+./scripts/test-handwriting.sh   # OCR manoscritto: swap OCRia-1 (~5.9 GB, ~7 GB RAM)
 ```
+
+`test-handwriting.sh` richiede `./ai download ocria` e una build di llama.cpp
+>= `33aeb17`; usa la fixture pubblica in `tests/fixtures/ocr/`.
 
 `./ai test` avvia llama-server su una porta privata (8091) e manda un prompt
 anche attraverso il router: non tocca uno stack già avviato. Usa lo stesso
