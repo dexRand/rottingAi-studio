@@ -33,6 +33,20 @@ src="${pos[0]:-}"
 [ -e "$src" ] || { echo "not found: $src" >&2; exit 1; }
 mkdir -p "$OUT"
 
+# Fail before stopping the running model if the OCRia bundle is missing.
+# start-ocria.sh checks this too, but by then stop.sh has already unloaded the
+# current model (minutes on CPU, KV cache lost for nothing).
+[ -f "$MODELS_DIR/$OCRIA_MODEL" ] || {
+  echo "handwriting model not found: $MODELS_DIR/$OCRIA_MODEL" >&2
+  echo "  run ./ai download ocria" >&2
+  exit 1
+}
+[ -f "$MODELS_DIR/$OCRIA_MMPROJ" ] || {
+  echo "handwriting mmproj not found: $MODELS_DIR/$OCRIA_MMPROJ" >&2
+  echo "  run ./ai download ocria" >&2
+  exit 1
+}
+
 # lib.sh sources roles.conf/.env but those assignments are not exported: pass
 # the alias map and port to the Python helpers explicitly.
 export BASE_ALIAS="${BASE_ALIAS:-}" LITE_ALIAS="${LITE_ALIAS:-}" CTF_ALIAS="${CTF_ALIAS:-}"
