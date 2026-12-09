@@ -23,7 +23,7 @@ pos=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --handwriting) hw=1; shift ;;
-    --out) OUT="$2"; shift 2 ;;
+    --out) OUT="${2:?--out needs a directory}"; shift 2 ;;
     *) pos+=("$1"); shift ;;
   esac
 done

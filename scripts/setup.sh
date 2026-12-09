@@ -15,15 +15,28 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$REPO_DIR/scripts/lib.sh"
 
+usage() {
+  cat <<'EOF'
+usage: ./ai setup [--all] [--no-router] [--ocr]
+
+  (no flags)    llama-server check + default model + router deps
+  --all         also download base (9B) and ctf models
+  --no-router   skip the router venv
+  --ocr         also install the optional document OCR backend
+                (LiteParse + OCRia-nano; off by default, needs network)
+EOF
+}
+
 ALL=0
 ROUTER=1
 OCR=0
 for arg in "$@"; do
   case "$arg" in
+    -h|--help)    usage; exit 0 ;;
     --all)        ALL=1 ;;
     --no-router)  ROUTER=0 ;;
     --ocr)        OCR=1 ;;
-    *)            echo "unknown option: $arg (see ./ai setup --help)" >&2; exit 2 ;;
+    *)            echo "unknown option: $arg" >&2; usage >&2; exit 2 ;;
   esac
 done
 
@@ -70,7 +83,7 @@ fi
 
 echo
 echo "Setup complete. Next:"
-echo "  ./ai start          # start base model + router"
+echo "  ./ai start          # start the default model + router"
 echo "  ./ai chat           # start + open the web UI"
 echo "  ./ai                # terminal agent in the current folder"
 echo "  ./ai status         # model + router + RAM"

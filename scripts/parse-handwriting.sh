@@ -23,7 +23,7 @@ OUT="$REPO_DIR/services/rag/docs"
 pos=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --out) OUT="$2"; shift 2 ;;
+    --out) OUT="${2:?--out needs a directory}"; shift 2 ;;
     *) pos+=("$1"); shift ;;
   esac
 done
