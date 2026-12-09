@@ -48,7 +48,8 @@ Utente ──> Router (classificatori, NON un LLM) ──> Modello base (sempre 
 
 ## Dati ancora mancanti (chiedere a Matteo, non inventare)
 - Elenco definitivo di categorie e add-on.
-- 5–10 richieste di esempio reali per ogni categoria.
+- Più richieste reali, soprattutto coding: il 2026-12-09 `router/examples/real.jsonl`
+  ha coding 8, sysadmin 10, ctf 12 prompt reali (5–10 per categoria fatti).
 - Modello esatto della CPU di destinazione; risposte in italiano sì/no.
 - Se il progetto è per Mingo (IA locale per lavoratori non esperti) o per uso personale.
 - "ponytail": skill o strumento citato da Matteo, sconosciuto; chiedere il link.
@@ -93,6 +94,6 @@ Aggiunto dopo la prova dal vivo (Qwen3.5-9B su Core Ultra 7 255U: prefill ~21 t/
   su un .py restava su coding); aggiunte parole chiave sysadmin per le operazioni sui file.
 
 Da fare:
-- Esempi reali per categoria → migliorare il classificatore addestrato (oggi baseline `tfidf`; poi mmBERT-small / SetFit).
+- Più esempi reali (soprattutto coding) → migliorare il classificatore addestrato (oggi baseline `tfidf`; poi mmBERT-small / SetFit). Misura 2026-12-09: keywords 19/30 (63%), tfidf CV 0,61: non basta ancora.
 - Tool di ripiego per chiedere un add-on mancante; LoRA solo se misurato necessario.
 - Benchmark di Qwen3.5-9B vs 4B sulla CPU di destinazione; prova end-to-end con il modello vero.

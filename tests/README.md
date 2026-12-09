@@ -28,6 +28,6 @@ non funzionerebbero).
 
 > `router/examples/smoke.jsonl` è **illustrativo**: i casi non-CTF sono stati
 > scritti a mano assieme alle keyword che li valutano, quindi il punteggio di
-> `route-eval` non è una misura indipendente (i casi CTF, invece, sono prompt
-> reali dell'utente). Diventerà affidabile solo con un classificatore addestrato
-> su esempi reali (mmBERT-small / SetFit).
+> `route-eval` non è una misura indipendente. `router/examples/real.jsonl`
+> contiene invece prompt reali di tutte le categorie (CTF, coding, sysadmin):
+> è l'eval indipendente, e `tests/test_examples.py` ne controlla la copertura.

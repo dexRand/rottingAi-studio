@@ -100,6 +100,19 @@ Per questo il default è `keywords`, prevedibile e senza dipendenze. La versione
 finale prevista è un classificatore piccolo **addestrato su esempi italiani
 reali** (mmBERT-small o SetFit), da confrontare con `./ai route-eval`.
 
+Il 2026-12-09 `router/examples/real.jsonl` è stato completato con prompt reali
+(coding 8, sysadmin 10, ctf 12) e misurato:
+
+| Backend | Categoria | Add-on | Note |
+|---|---|---|---|
+| `keywords` | 19/30 (63%) | 19/30 (63%) | default; i prompt coding senza keyword sono il punto debole |
+| `tfidf` su solo `smoke.jsonl` | 8/30 (27%) | 12/30 (40%) | troppo pochi esempi |
+| `tfidf` su `smoke + real` | 5-fold CV 0,61 ± 0,24 | — | non batte `keywords`: resta non-default |
+
+Conclusione: il dataset reale c'è, ma 30 righe non bastano per sostituire le
+keyword. Servono più prompt reali (soprattutto coding) prima di promuovere un
+classificatore addestrato.
+
 ## Add-on e skill
 
 - **Add-on** (`addons/`): testi brevi e densi, pensati per essere iniettati.

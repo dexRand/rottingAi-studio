@@ -10,3 +10,21 @@
 {"text": "Sto facendo questa ctf, mi dà questa roba: Corrupted Memories: Un ricordo digitale danneggiato... i primi frammenti sono corrotti ma l'immagine completa nasconde ancora la verità. png corrotta", "category": "ctf", "addons": ["ctf-triage"]}
 {"text": "Sto facendo questa ctf, mi dà questa roba: six76seven: git gud, git repo da verificare", "category": "ctf", "addons": ["ctf-triage"]}
 {"text": "Sto facendo questa ctf, mi dà questa roba: The Signal: Un gruppo hacker ha intercettato un messaggio criptato dal gruppo alleato... testo cifrato", "category": "ctf", "addons": ["ctf-triage"]}
+{"text": "fammi uno script che mi fa on e off di openvass semplicemente", "category": "coding", "addons": ["bash-scripting"]}
+{"text": "puoi fare un comando per fare il redeploy nella cli per distruggere il vecchio container e rimetterlo su così da resettare anche il trial?", "category": "coding", "addons": ["docker"]}
+{"text": "nel login con la darkmode spariscono le scritte", "category": "coding", "addons": []}
+{"text": "la mappa non si carica, diventa bianca se passi alla light mode, ma poi non puoi fare la mappetta tipo google maps per selezionare la visuale", "category": "coding", "addons": []}
+{"text": "poi alcuni bus vanno solo i feriali o festivi, le notifiche per quei viaggi dovrebbero essere possibili solo per quei giorni", "category": "coding", "addons": []}
+{"text": "il lab deve avere una rete phishing lab e c'è da tirare su un mailpit anche nel compose", "category": "coding", "addons": ["docker"]}
+{"text": "puoi montare una cartella dal filesystem automatico per caricare e scaricare i file nel container, volendo nella stessa cartella del compose o dimmi quale ha più senso", "category": "coding", "addons": ["docker"]}
+{"text": "se io voglio fare un nuovo concetto, io ho fatto tipo [[Openvas]], e mi crea la nota, ma come faccio a far capire che è un concetto tipo Docker?", "category": "coding", "addons": []}
+{"text": "ho un disco in download che deve diventare vdi e poi fare una macchina sul mio server proxmox, come faccio?", "category": "sysadmin", "addons": ["linux-commands", "proxmox"]}
+{"text": "vorrei installare questo https://github.com/storytold/craft-launcher sul mio sistema e che funzioni tutto / si aggiorni", "category": "sysadmin", "addons": ["linux-commands"]}
+{"text": "ma non parte il download con aria2, passa sempre da quello di brave", "category": "sysadmin", "addons": ["linux-commands"]}
+{"text": "ho installato aria2c e vorrei sapere come faccio ad avere la gui che spawna il server così mi posso attaccare all'estensione", "category": "sysadmin", "addons": ["linux-commands"]}
+{"text": "ho fatto un update, ma ci sono problemi di pacchetti, puoi guardare", "category": "sysadmin", "addons": ["linux-commands", "arch-sysadmin"]}
+{"text": "bro, guarda la ram, perché è usata così tanto, guarda pure i log", "category": "sysadmin", "addons": ["linux-commands"]}
+{"text": "resettami il container, ho sbagliato tutto", "category": "sysadmin", "addons": ["linux-commands", "docker"]}
+{"text": "puoi darmi l'own di tutte le robe in download, documents, pictures e nella cartella __Github in home?", "category": "sysadmin", "addons": ["linux-commands"]}
+{"text": "Unable to access \"R-Backup\" Error mounting /dev/sdb1 at /run/media/r/R-Backup: wrong fs type, bad option, bad superblock on /dev/sdb1", "category": "sysadmin", "addons": ["linux-commands"]}
+{"text": "come faccio a recuperare la password di login su proxmox di una vm", "category": "sysadmin", "addons": ["linux-commands", "proxmox"]}
