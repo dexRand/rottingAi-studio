@@ -88,10 +88,7 @@ trap cleanup EXIT INT TERM
 echo "== stopping the current stack (one big model at a time)"
 "$REPO_DIR/scripts/stop.sh" >/dev/null 2>&1 || true
 # SIGTERM is async: wait until the old llama-server releases the port.
-for _ in $(seq 1 20); do
-  ss -ltn 2>/dev/null | grep -q ":$LLAMA_PORT " || break
-  sleep 0.25
-done
+wait_port_free "$LLAMA_PORT" 20 || true
 
 "$REPO_DIR/scripts/start-ocria.sh"
 

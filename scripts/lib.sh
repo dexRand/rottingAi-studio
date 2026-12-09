@@ -97,3 +97,18 @@ stop_pid() {
   rm -f "$pid_file"
   echo "   stopped."
 }
+
+# Wait until nothing listens on <port>. With `ss` missing, sleep a fixed grace
+# period instead of returning immediately (the old process still needs to die).
+wait_port_free() {
+  local port="$1" tries="${2:-20}"
+  if command -v ss >/dev/null 2>&1; then
+    for _ in $(seq 1 "$tries"); do
+      ss -ltn 2>/dev/null | grep -q ":$port " || return 0
+      sleep 0.25
+    done
+    return 1
+  fi
+  sleep 2
+  return 0
+}
