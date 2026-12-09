@@ -22,7 +22,7 @@
 #   ./ai router-install      venv with Magika (+ experimental GLiClass)
 #   ./ai download [--all|<role>]
 #   ./ai setup [--all] [--no-router] [--ocr]  one-shot: binaries check + models + router deps
-#   ./ai parse <file|folder> [--handwriting]  parse documents to markdown (local OCR) → services/rag/docs/
+#   ./ai parse <file|folder> [--out DIR] [--handwriting]  parse documents to markdown (local OCR) → services/rag/docs/
 #   ./ai rag-index            rebuild the local knowledge base (services/rag/docs/)
 #   ./ai benchmark [role] [threads]
 #   ./ai upgrade [all|runtime|skills|check]
