@@ -56,6 +56,7 @@ class FindMarkerTests(unittest.TestCase):
 class FixtureTests(unittest.TestCase):
     def test_markers_are_distinct(self) -> None:
         markers = list(verify.FIXTURE_MARKERS.values())
+        self.assertEqual(len(markers), 2)  # both fixtures must be present, not vacuous
         self.assertEqual(len(set(markers)), len(markers))
         self.assertTrue(all(markers))
 
