@@ -21,7 +21,7 @@
 #   ./ai route-train <dataset.jsonl...>      fit + save the tf-idf classifier (needs sklearn)
 #   ./ai router-install      venv with Magika (+ experimental GLiClass)
 #   ./ai download [--all|<role>]
-#   ./ai setup [--all] [--no-router]  one-shot: binaries check + models + router deps
+#   ./ai setup [--all] [--no-router] [--ocr]  one-shot: binaries check + models + router deps
 #   ./ai parse <file|folder>  parse documents to markdown (local OCR) → services/rag/docs/
 #   ./ai rag-index            rebuild the local knowledge base (services/rag/docs/)
 #   ./ai benchmark [role] [threads]
@@ -70,9 +70,10 @@ Usage: ./ai                 chat with the local agent in a NEW terminal window (
 
   tfidf backend: ./ai router-install --tfidf, then ./ai route-train <dataset.jsonl...>
   download [--all|<role>]
-  setup [--all] [--no-router]
+  setup [--all] [--no-router] [--ocr]
                      one-shot first-run: check llama-server binary, download the
                      default model (+ lite/ctf with --all), install router deps
+                     (--ocr also installs LiteParse + OCRia-nano, opt-in)
   parse <file|folder> [--out DIR]
                      parse documents to markdown (local OCR, LiteParse + OCRia-nano),
                      output into services/rag/docs/

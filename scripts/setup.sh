@@ -6,6 +6,7 @@
 #   ./ai setup              binaries + default model + router deps
 #   ./ai setup --all        + lite and ctf models
 #   ./ai setup --no-router  skip the router venv
+#   ./ai setup --ocr        + LiteParse + OCRia-nano (opt-in, needs network)
 #
 # Nothing is versioned: models go to $MODELS_DIR (outside the repo).
 # ============================================================================
@@ -16,10 +17,12 @@ source "$REPO_DIR/scripts/lib.sh"
 
 ALL=0
 ROUTER=1
+OCR=0
 for arg in "$@"; do
   case "$arg" in
     --all)        ALL=1 ;;
     --no-router)  ROUTER=0 ;;
+    --ocr)        OCR=1 ;;
     *)            echo "unknown option: $arg (see ./ai setup --help)" >&2; exit 2 ;;
   esac
 done
@@ -48,6 +51,21 @@ if [ "$ROUTER" = "1" ]; then
     echo "== installing router deps (Magika) into $REPO_DIR/.venv"
     "$REPO_DIR/ai" router-install
   fi
+fi
+
+# --- 4. optional OCR backend (LiteParse + OCRia-nano) ------------------------
+# Opt-in: ./ai setup --ocr. Never runs by default (no extra download/network).
+if [ "$OCR" = "1" ]; then
+  if [ ! -x "$REPO_DIR/.venv/bin/python" ]; then
+    echo "== creating venv for OCR: $REPO_DIR/.venv"
+    python3 -m venv "$REPO_DIR/.venv"
+    "$REPO_DIR/.venv/bin/pip" install --upgrade pip
+  fi
+  echo "== installing OCR deps (LiteParse + OCRia-nano) into $REPO_DIR/.venv"
+  "$REPO_DIR/.venv/bin/pip" install liteparse
+  LIT="${LIT_BIN:-$REPO_DIR/.venv/bin/lit}"
+  [ -x "$LIT" ] || { echo "lit binary not found after install: $LIT" >&2; exit 1; }
+  "$LIT" models pull ocria-nano
 fi
 
 echo

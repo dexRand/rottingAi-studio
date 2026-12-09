@@ -114,7 +114,8 @@ cp .env.example .env                # adjust ports / API key if needed
 
 - `./ai setup` is the one-shot shortcut: checks the llama-server binary, downloads
   the default model and installs the router venv. `./ai download --all` also
-  fetches `base` (9B) and `ctf` (~13 GB total).
+  fetches `base` (9B) and `ctf` (~13 GB total). Add `--ocr` to install the
+  optional document OCR backend (LiteParse + OCRia-nano); it is off by default.
 - `./ai` alone opens the terminal agent; `./ai "prompt"` starts it with a prompt.
 
 ## Usage
@@ -139,7 +140,7 @@ cp .env.example .env                # adjust ports / API key if needed
 ./ai router-install [--gliclass] [--tfidf]
                          .venv with Magika (+ experimental GLiClass / tf-idf)
 ./ai download [--all|<role>]
-./ai setup [--all] [--no-router]
+./ai setup [--all] [--no-router] [--ocr]
 ./ai rag-index           rebuild the local knowledge base (services/rag/docs/)
 ./ai benchmark [role] [threads]
 ./ai upgrade [all|runtime|skills|check]
