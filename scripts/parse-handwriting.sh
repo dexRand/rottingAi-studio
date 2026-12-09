@@ -28,6 +28,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 src="${pos[0]:-}"
+if [ "${#pos[@]}" -gt 1 ]; then
+  echo "usage: ./ai parse <file|folder> --handwriting [--out DIR]" >&2
+  exit 2
+fi
 [ -n "$src" ] || { echo "usage: ./ai parse <file|folder> --handwriting [--out DIR]" >&2; exit 2; }
 
 [ -e "$src" ] || { echo "not found: $src" >&2; exit 1; }
