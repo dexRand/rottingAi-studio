@@ -23,7 +23,7 @@ declare -A SPECS=(
 )
 
 # Handwriting OCRia-1: Q8_0 weights + f16 mmproj, TWO files. Explicit target
-# only (rare, ~5.9 GB), deliberately NOT part of --all. Used by
+# only (rare, ~5.8 GB), deliberately NOT part of --all. Used by
 # `./ai parse --handwriting` (not a roles.conf role).
 OCRIA_FILES=(
   "llamaindex/OCRia-1-GGUF|OCRia-1-Q8_0.gguf"

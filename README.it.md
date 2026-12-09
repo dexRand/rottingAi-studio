@@ -117,7 +117,7 @@ cp .env.example .env                # porte / API key se serve
   backend OCR opzionale per i documenti (LiteParse + OCRia-nano); è disattivato
   di default.
 - La scrittura a mano è un'eccezione rara, opt-in: `./ai download ocria` scarica
-  OCRia-1 (Q8_0 + mmproj, ~5,9 GB, OpenRAIL-M modificata). `./ai parse <file>
+  OCRia-1 (Q8_0 5,16 GB + mmproj 0,67 GB, ~5,8 GB totali, OpenRAIL-M modificata). `./ai parse <file>
   --handwriting` ferma il modello attivo, trascrive ogni pagina a 300 DPI e poi
   ripristina il ruolo precedente (o lascia lo stack fermo). I PDF richiedono
   `poppler-utils`; le immagini non PNG richiedono Pillow. Misurato su 8 thread
@@ -177,8 +177,8 @@ più pesante, ancora da confermare con `./ai benchmark` sulla CPU di destinazion
 I modelli stanno **fuori dalla repo** (`MODELS_DIR`, default `~/local-ai/models`);
 vedi `docs/models.md`.
 
-La scrittura a mano non è un ruolo: **OCRia-1** (Q8_0 ~5,2 GB + mmproj f16
-~0,7 GB, OpenRAIL-M modificata) si scarica con `./ai download ocria` e si usa
+La scrittura a mano non è un ruolo: **OCRia-1** (Q8_0 5,16 GB / 4,8 GiB + mmproj f16
+0,67 GB / 0,63 GiB, OpenRAIL-M modificata) si scarica con `./ai download ocria` e si usa
 solo con `./ai parse --handwriting`, che lo scambia col modello attivo e poi
 ripristina il ruolo precedente (~6,5–7 GB di RAM a 32K di contesto).
 

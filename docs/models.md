@@ -31,8 +31,8 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
 - **Stampa** (default): LiteParse + **OCRia-nano** (ONNX su CPU), via
   `./ai parse`. Ricostruisce le tabelle; le immagini restano immagini. Non è un
   modello di llama-server, quindi non entra nel budget RAM dei ruoli.
-- **Manoscritto** (eccezione rara, opt-in): **OCRia-1** (Q8_0 ~5,2 GB + mmproj
-  f16 ~0,7 GB, licenza OpenRAIL-M modificata) in llama-server con `--mmproj`,
+- **Manoscritto** (eccezione rara, opt-in): **OCRia-1** (Q8_0 5,16 GB / 4,8 GiB +
+  mmproj f16 0,67 GB / 0,63 GiB, licenza OpenRAIL-M modificata) in llama-server con `--mmproj`,
   via `./ai parse <file> --handwriting`. Un solo modello alla volta: lo stack
   attuale viene fermato, OCRia-1 caricato a ~32K di contesto (ragionamento
   spento, uno slot, `-fa on` come da model card), una pagina/immagine per

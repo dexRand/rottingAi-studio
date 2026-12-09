@@ -3,7 +3,7 @@
 # Verify the handwritten OCR path on real hardware (OCRia-1 swap).
 #
 # Needs:
-#   ./ai download ocria        (OCRia-1 Q8_0 + mmproj, ~5.9 GB)
+#   ./ai download ocria        (OCRia-1 Q8_0 + mmproj, ~5.8 GB)
 #   llama.cpp >= 33aeb17       (qwen3.5 merged SSM tensors)
 #   a few GB of free RAM (peak ~7.2 GB at 32K context)
 #

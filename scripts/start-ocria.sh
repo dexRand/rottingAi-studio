@@ -4,7 +4,7 @@
 #
 # Called only by scripts/parse-handwriting.sh during a swap; stop it with the
 # normal ./ai stop (same pid file) or scripts/parse-handwriting.sh's cleanup.
-# Q8_0 weights + f16 mmproj from `./ai download ocria` (~5.9 GB total).
+# Q8_0 weights + f16 mmproj from `./ai download ocria` (~5.8 GB total).
 #
 #   scripts/start-ocria.sh
 # ============================================================================

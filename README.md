@@ -117,7 +117,7 @@ cp .env.example .env                # adjust ports / API key if needed
   fetches `base` (9B) and `ctf` (~13 GB total). Add `--ocr` to install the
   optional document OCR backend (LiteParse + OCRia-nano); it is off by default.
 - Handwriting is a rare opt-in exception: `./ai download ocria` fetches OCRia-1
-  (Q8_0 + mmproj, ~5.9 GB, modified OpenRAIL-M). `./ai parse <file> --handwriting`
+  (Q8_0 5.16 GB + mmproj 0.67 GB, ~5.8 GB total, modified OpenRAIL-M). `./ai parse <file> --handwriting`
   stops the running model, transcribes each page at 300 DPI, then restores the
   previous role (or leaves the stack stopped). PDFs need `poppler-utils`; non-PNG
   images need Pillow. Measured on 8 CPU threads (swap included): ~4 min for a
@@ -176,8 +176,8 @@ alternative, still to be confirmed with `./ai benchmark` on the target CPU.
 Models live **outside the repo** (`MODELS_DIR`, default `~/local-ai/models`);
 see `docs/models.md`.
 
-Handwriting is not a role: **OCRia-1** (Q8_0 ~5.2 GB + f16 mmproj ~0.7 GB,
-modified OpenRAIL-M) is downloaded with `./ai download ocria` and used only by
+Handwriting is not a role: **OCRia-1** (Q8_0 5.16 GB / 4.8 GiB + f16 mmproj
+0.67 GB / 0.63 GiB, modified OpenRAIL-M) is downloaded with `./ai download ocria` and used only by
 `./ai parse --handwriting`, which swaps it in and restores the previous role
 afterwards (~6.5–7 GB RAM at 32K context).
 

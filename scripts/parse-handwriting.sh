@@ -10,7 +10,7 @@
 # The printed path (`./ai parse` without the flag) is unchanged: LiteParse +
 # OCRia-nano, no model swap.
 #
-# Requires: `./ai download ocria` (~5.9 GB), poppler-utils (pdftoppm) for PDFs,
+# Requires: `./ai download ocria` (~5.8 GB), poppler-utils (pdftoppm) for PDFs,
 # Pillow for non-PNG images.
 # ============================================================================
 set -euo pipefail
@@ -95,7 +95,7 @@ done
 
 "$REPO_DIR/scripts/start-ocria.sh"
 
-echo "== waiting for OCRia-1 to load (model ~5.9 GB, can take a while)"
+echo "== waiting for OCRia-1 to load (model ~5.8 GB, can take a while)"
 ready=0
 for _ in $(seq 1 "${HANDWRITING_READY_TIMEOUT:-600}"); do
   if ! pid_alive "$LLAMA_PID_FILE" llama-server; then

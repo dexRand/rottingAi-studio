@@ -19,7 +19,7 @@ finto llama-server.
 ./ai test --skills-only   # solo controlli statici
 ./ai route-eval -v        # accuratezza del router su router/examples/smoke.jsonl
 ./scripts/test-ocr.sh           # OCR stampa: parse -> rag-index -> kb_search
-./scripts/test-handwriting.sh   # OCR manoscritto: swap OCRia-1 (~5.9 GB, ~7 GB RAM)
+./scripts/test-handwriting.sh   # OCR manoscritto: swap OCRia-1 (~5.8 GB, ~7 GB RAM)
 ```
 
 `test-handwriting.sh` richiede `./ai download ocria` e una build di llama.cpp
