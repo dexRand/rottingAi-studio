@@ -89,6 +89,16 @@ formato instabile.
   dei tensori qwen3.5 (`llama.cpp` >= `33aeb17`, 2026-11-24); con build
   precedenti il caricamento fallisce con
   `tensor 'blk.0.ssm_beta.weight' not found`.
+- **Niente batching multi-pagina (2026-12-10)**: OCRia-1 trascrive **una sola
+  immagine per richiesta**. Due pagine nello stesso messaggio (immagini
+  separate o etichettate `PAGE 1`/`PAGE 2`) vengono parzialmente ignorate: il
+  modello restituisce solo la prima pagina e non emette i marker richiesti.
+  Misurato con un PDF di 2 pagine a 300 DPI: 542 s, 4.523 token di prompt,
+  output = solo la lettera italiana (la seconda pagina, una nota inglese, non
+  compare); con due note inglesi: 316 s, 62 token, una sola pagina. A 32K una
+  richiesta di 2 pagine può anche sforare il contesto. Il loop pagina-per-pagina
+  in `parse-handwriting.sh` resta l'unica via affidabile: per documenti lunghi
+  il costo resta ~4–7 min/pagina. Issue #77 chiusa come non pianificata.
 
 ## Modelli rimossi nel passaggio al modello unico
 
