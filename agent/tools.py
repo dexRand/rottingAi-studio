@@ -60,7 +60,8 @@ SPECS = [
         "name": "web_search",
         "description": "Search the web and return the top results (title + URL + snippet). Use it "
                        "only when the user asks for current or live information the model cannot know. "
-                       "Fails with a clear message if there is no internet.",
+                       "Cite the returned URLs in your answer. Fails with a clear message if there is "
+                       "no internet.",
         "parameters": {"type": "object", "properties": {
             "query": {"type": "string", "description": "the search query"}},
             "required": ["query"]}}},
