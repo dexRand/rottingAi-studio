@@ -85,15 +85,13 @@ class AliasCaptureTests(unittest.TestCase):
         env = {
             "BASE_ALIAS": "qwen3.5-9b",
             "LITE_ALIAS": "qwen3.5-4b",
-            "CTF_ALIAS": "whiterabbitneo-7b",
         }
         aliases = handwriting.role_aliases(env)
 
         self.assertEqual(handwriting.alias_to_role("qwen3.5-4b", aliases), "lite")
         self.assertEqual(handwriting.alias_to_role("qwen3.5-9b", aliases), "base")
-        self.assertEqual(
-            handwriting.alias_to_role("whiterabbitneo-7b", aliases), "ctf"
-        )
+        # a no-longer-defined role alias must not resolve
+        self.assertIsNone(handwriting.alias_to_role("whiterabbitneo-7b", aliases))
 
     def test_ocria_and_unknown_aliases_are_not_roles(self) -> None:
         aliases = handwriting.role_aliases({"LITE_ALIAS": "qwen3.5-4b"})

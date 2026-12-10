@@ -172,8 +172,8 @@ def smoke_test(role: str, cfg: dict) -> tuple[bool, str]:
     if not os.path.isfile(model):
         return False, "model file missing"
     # Same template as `./ai start`: without it the smoke test runs a different
-    # configuration from the one shipped (the ctf GGUF has no tool support in
-    # its embedded template, so this test used to hide a broken tool calling).
+    # configuration from the one shipped (an embedded template can lack tool
+    # support, so this test would hide a broken tool calling).
     extra = []
     template = cfg.get("chat_template", "")
     if template:

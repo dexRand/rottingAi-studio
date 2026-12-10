@@ -3,7 +3,7 @@
 # Download the GGUF models (never versioned). Run from anywhere.
 #   ./scripts/download-models.sh [--all | <role>]
 #
-# Roles: base (default, always on), lite (smaller alternative), ctf (rare)
+# Roles: base (default, always on), lite (smaller alternative)
 #        ocria (handwriting: OCRia-1 Q8_0 + mmproj, explicit target only)
 # Uses `huggingface-cli` when available (verifies LFS integrity); otherwise
 # aria2c (parallel connections) or curl/wget with resume support.
@@ -19,7 +19,6 @@ mkdir -p "$MODELS_DIR"
 declare -A SPECS=(
   ["base"]="unsloth/Qwen3.5-9B-GGUF|Qwen3.5-9B-Q4_K_M.gguf"
   ["lite"]="unsloth/Qwen3.5-4B-GGUF|Qwen3.5-4B-Q4_K_M.gguf"
-  ["ctf"]="bartowski/WhiteRabbitNeo-2.5-Qwen-2.5-Coder-7B-GGUF|WhiteRabbitNeo-2.5-Qwen-2.5-Coder-7B-Q4_K_M.gguf"
 )
 
 # Handwriting OCRia-1: Q8_0 weights + f16 mmproj, TWO files. Explicit target
@@ -80,7 +79,7 @@ run() {
 }
 
 if [ "$wanted" != "--all" ] && [ "$wanted" != "ocria" ] && [ -z "${SPECS[$wanted]:-}" ]; then
-  echo "usage: $0 [--all | base | lite | ctf | ocria]" >&2
+  echo "usage: $0 [--all | base | lite | ocria]" >&2
   exit 2
 fi
 

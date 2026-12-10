@@ -10,9 +10,9 @@
 #   ./ai -s "prompt"         stealth: quiet one shot, final answer as a notification
 #   ./ai agent [-y] [-p] [-s] [--no-think] ["prompt"]
 #   ./ai chat                start model + router (if needed) + open the web UI
-#   ./ai start [role]        start model + router only (role: base | lite | ctf)
+#   ./ai start [role]        start model + router only (role: base | lite)
 #   ./ai stop                stop everything and free RAM
-#   ./ai swap [role]         stop current model + start another (role: base | lite | ctf)
+#   ./ai swap [role]         stop current model + start another (role: base | lite)
 #   ./ai status              model + router + RAM status
 #   ./ai logs [router]       follow the llama-server (or router) log
 #   ./ai cli [role]          terminal chat via llama-cli (no server, no router)
@@ -70,10 +70,10 @@ Usage: ./ai                 chat with the local agent in a NEW terminal window (
 
   tfidf backend: ./ai router-install --tfidf, then ./ai route-train <dataset.jsonl...>
   download [--all|<role>]
-           roles: base | lite | ctf;  ocria = handwriting bundle (OCRia-1)
+           roles: base | lite;  ocria = handwriting bundle (OCRia-1)
   setup [--all] [--no-router] [--ocr]
                      one-shot first-run: check llama-server binary, download the
-                     default model (+ lite/ctf with --all), install router deps
+                     default model (+ lite with --all), install router deps
                      (--ocr also installs LiteParse + OCRia-nano, opt-in)
   parse <file|folder> [--out DIR] [--handwriting]
                      parse documents to markdown (local OCR, LiteParse + OCRia-nano),
@@ -87,7 +87,7 @@ Usage: ./ai                 chat with the local agent in a NEW terminal window (
   test [--skills-only] [--models ROLES...]   fleet orchestrator
   help               this help
 
-Roles: base (default, always on) | lite (smaller alternative) | ctf (rare exception)
+Roles: base (default, always on) | lite (smaller alternative)
 Handwriting: OCRia-1 via ./ai parse <file> --handwriting (opt-in swap, not a role)
   verify: scripts/test-ocr.sh (printed) | scripts/test-handwriting.sh (handwriting)
 EOF
@@ -174,15 +174,15 @@ cmd="$1"
 shift
 
 case "$cmd" in
-  chat)   usage_if_help "${1:-}" "usage: ./ai chat [base | lite | ctf]  — start model + router and open the web UI"
+  chat)   usage_if_help "${1:-}" "usage: ./ai chat [base | lite]  — start model + router and open the web UI"
           "$REPO_DIR/scripts/start.sh" "${1:-$DEFAULT_ROLE}"
           open_browser
           ;;
-  start)  usage_if_help "${1:-}" "usage: ./ai start [base | lite | ctf]  — start model + router only"
+  start)  usage_if_help "${1:-}" "usage: ./ai start [base | lite]  — start model + router only"
           "$REPO_DIR/scripts/start.sh" "$@"
           ;;
   stop)   "$REPO_DIR/scripts/stop.sh" ;;
-  swap|switch) usage_if_help "${1:-}" "usage: ./ai swap [base | lite | ctf]  — stop current model and start another (default: lite)"
+  swap|switch) usage_if_help "${1:-}" "usage: ./ai swap [base | lite]  — stop current model and start another (default: lite)"
           role="${1:-$DEFAULT_ROLE}"
           "$REPO_DIR/scripts/stop.sh" >/dev/null 2>&1 || true
           # SIGTERM is async: wait until the old llama-server releases the port
@@ -195,7 +195,7 @@ case "$cmd" in
     [ -f "$log" ] || { echo "no log yet (never started): $log" >&2; exit 1; }
     exec tail -f "$log"
     ;;
-  cli)    usage_if_help "${1:-}" "usage: ./ai cli [base | lite | ctf]  — terminal chat via llama-cli (no server)"
+  cli)    usage_if_help "${1:-}" "usage: ./ai cli [base | lite]  — terminal chat via llama-cli (no server)"
           role="${1:-$DEFAULT_ROLE}"
     MODEL_VAR="${role^^}_MODEL"; CTX_VAR="${role^^}_CTX"; THREADS_VAR="THREADS_${role^^}"
     MODEL="${!MODEL_VAR:-}"; CTX="${!CTX_VAR:-16384}"; THREADS="${!THREADS_VAR:-${THREADS:-4}}"
@@ -227,14 +227,14 @@ case "$cmd" in
     done
     echo "Router venv ready: $REPO_DIR/.venv (restart with ./ai stop && ./ai start)"
     ;;
-  download)   usage_if_help "${1:-}" "usage: ./ai download [--all | base | lite | ctf | ocria]"
+  download)   usage_if_help "${1:-}" "usage: ./ai download [--all | base | lite | ocria]"
               "$REPO_DIR/scripts/download-models.sh" "${@:-$DEFAULT_ROLE}" ;;
   setup)      "$REPO_DIR/scripts/setup.sh" "$@" ;;
   parse)      usage_if_help "${1:-}" "usage: ./ai parse <file|folder> [--out DIR] [--handwriting]  — parse documents to markdown"
               "$REPO_DIR/scripts/parse-docs.sh" "$@" ;;
   rag-index)  usage_if_help "${1:-}" "usage: ./ai rag-index  — rebuild the local knowledge base (services/rag/docs/)"
               cd "$REPO_DIR" && exec "$(router_python)" -m services.rag.kb reindex ;;
-  benchmark)  usage_if_help "${1:-}" "usage: ./ai benchmark [base | lite | ctf] [threads]"
+  benchmark)  usage_if_help "${1:-}" "usage: ./ai benchmark [base | lite] [threads]"
               "$REPO_DIR/scripts/benchmark.sh" "${1:-$DEFAULT_ROLE}" "${@:2}" ;;
   upgrade)    "$REPO_DIR/scripts/upgrade.sh" "${@:-all}" ;;
   healthcheck) "$REPO_DIR/scripts/healthcheck.sh" ;;

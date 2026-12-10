@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================================
 # Start the stack: ONE model in llama-server + the router proxy in front.
-#   ./scripts/start.sh [role]     role: base (default) | lite | ctf
+#   ./scripts/start.sh [role]     role: base (default) | lite
 #   ./scripts/start.sh status
 #
 #   clients -> router  http://$ROUTER_HOST:$ROUTER_PORT  (public, adds add-ons)
@@ -22,7 +22,7 @@ fi
 MODEL_VAR="${ROLE^^}_MODEL"; ALIAS_VAR="${ROLE^^}_ALIAS"; CTX_VAR="${ROLE^^}_CTX"; THREADS_VAR="THREADS_${ROLE^^}"; REASONING_VAR="${ROLE^^}_REASONING"
 MODEL="${!MODEL_VAR:-}"; ALIAS="${!ALIAS_VAR:-}"; CTX="${!CTX_VAR:-16384}"; THREADS="${!THREADS_VAR:-${THREADS:-4}}"; REASONING="${!REASONING_VAR:-auto}"
 TEMPLATE_VAR="${ROLE^^}_CHAT_TEMPLATE"; TEMPLATE="${!TEMPLATE_VAR:-}"
-[ -n "$MODEL" ] || { echo "unknown role: $ROLE (roles: base, lite, ctf)" >&2; exit 2; }
+[ -n "$MODEL" ] || { echo "unknown role: $ROLE (roles: base, lite)" >&2; exit 2; }
 
 MODEL_PATH="$MODELS_DIR/$MODEL"
 [ -f "$MODEL_PATH" ] || { echo "model not found: $MODEL_PATH (run ./ai download $ROLE)" >&2; exit 1; }

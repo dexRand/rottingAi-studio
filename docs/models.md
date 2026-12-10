@@ -18,15 +18,15 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
 
 - **`lite` — Qwen3.5-4B Q4_K_M** (2,74 GB): stessa famiglia, ~2× più veloce.
   Per macchine più deboli o se il 9B risulta troppo lento.
-- **`ctf` — WhiteRabbitNeo-2.5-Qwen-2.5-Coder-7B Q4_K_M** (4,68 GB): l'unica
-  eccezione al modello unico. Fine-tune di sicurezza per CTF/pentesting
-  autorizzato, avviato esplicitamente (`./ai start ctf`) nei casi rari.
-  Usa `config/llama.cpp/qwen2.5-tools.jinja`: il template dentro il GGUF è
-  ChatML semplice, **senza tool calling** (il modello "inventava" l'output dei
-  tool). Con il template Qwen2.5 emette `tool_calls` validi (misurato
-  2026-11-21: due chiamate su due prompt, più un giro completo con risultato).
 
-## Valutazione DeepHat-V1-7B (2026-12-09: non adottato)
+Il lavoro CTF/security non usa un modello separato: il router instrada sulla
+categoria `ctf` e inietta l'add-on `ctf-triage`; per la profondità OpenCode
+carica le skill `ctf-*` (vedi `[catalog]` in `addons/registry.toml`). Il modello
+base Qwen3.5-9B ha tool calling nativo e, col triage iniettato, aiuta su exploit,
+crack e challenge web senza rifiutare (verificato 2026-12-10), mentre rifiuta
+solo le richieste chiaramente illegali fuori scope.
+
+## Valutazione DeepHat-V1-7B e fine del modello ctf (2026-12-09/10)
 
 `DeepHat/DeepHat-V1-7B` (Apache-2.0, ex WhiteRabbitNeo V3, stessa base
 Qwen2.5-Coder-7B) è stato provato come sostituto del modello `ctf`. Misurato
@@ -40,12 +40,27 @@ sulla stessa macchina (i5-8350U, 4 thread, template
 | 12 prompt CTF con add-on `ctf-triage` | segue il prompt | spesso **ripete l'add-on** invece di rispondere |
 | Prompt CTF senza add-on | risposte variabili, a volte inventa flag | più strutturato, ma non basta |
 
-Decisione: **tenere WhiteRabbitNeo-2.5**. DeepHat è leggermente più veloce in
-generazione, ma rompe il tool calling (agente `ai` e MCP) e non gestisce bene
-l'add-on iniettato dal router; non è un drop-in. Nessun cambio a
-`roles.conf`/`scripts/download-models.sh`. Rivalutare solo se esce un template o
-un parser che produca `tool_calls` standard, o se cambia l'iniezione degli
-add-on.
+Decisione finale: **nessun modello `ctf` separato**. DeepHat rompe il tool
+calling (agente `ai` e MCP) e non è un drop-in; WhiteRabbitNeo-2.5 è su una base
+vecchia (Qwen2.5-Coder 2024), solo inglese, e a volte inventa le flag. Il
+2026-12-10 la base Qwen3.5-9B + add-on `ctf-triage` + skill `ctf-*` è risultata
+migliore su tutti gli assi (tool calling nativo, aiuta sul CTF senza rifiutare,
+niente flag inventate, italiano, licenza pulita). Il ruolo `ctf` è stato rimosso
+da `roles.conf`/`download-models.sh`.
+
+Re-test del 2026-12-10 col **template nativo** (caricato senza
+`--chat-template-file`, template embedded del GGUF): il problema tool calling
+**non era un artefatto del template sbagliato**. Il template nativo è quasi
+identico a `qwen2.5-tools.jinja` (cambia solo il system prompt, "You are
+DeepHat... Kindo"; l'istruzione `<tool_call></tool_call>` è la stessa), e
+`tool_calls` resta sempre `null`: il modello emette il JSON
+`{"name":...,"arguments":...}` ma con wrapper **inconsistenti** tra un run e
+l'altro (JSON nudo / fence ```json / ```xml `<response>` / `<request><function-call>`)
+e spesso con prosa attorno, senza il loop call→risultato→risposta. L'unico
+punto rivisto: l'add-on `ctf-triage` col template nativo viene **seguito** (il
+"ripete l'add-on" era un artefatto del template sbagliato). Conclusione:
+DeepHat non è recuperabile per l'uso agent/MCP senza un parser ad-hoc su un
+formato instabile.
 
 ## OCR: stampa vs manoscritto
 

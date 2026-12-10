@@ -44,7 +44,9 @@ Utente ──> Router (classificatori, NON un LLM) ──> Modello base (sempre 
 - Candidato principale: **Qwen3.5-9B** Q4_K_M (~6 GB), thinking spento di default.
 - Alternativa più veloce: **Qwen3.5-4B** (~3 GB).
 - Verificare con `llama-bench` / `./ai benchmark` sulla CPU di destinazione.
-- Eventuale eccezione: modello specializzato (es. CTF) caricato solo nei casi rari.
+- Niente modello specializzato per CTF: la categoria `ctf` del router inietta
+  l'add-on `ctf-triage` e OpenCode carica le skill `ctf-*` (misurato 2026-12-10:
+  la base Qwen3.5-9B + add-on batte WhiteRabbitNeo-2.5 e Qwensploit su tutti gli assi).
 
 ## Dati ancora mancanti (chiedere a Matteo, non inventare)
 - Elenco definitivo di categorie e add-on.
@@ -61,7 +63,7 @@ prima di collegarlo a `llama-server`.
 
 ## Stato (2026-11-20)
 Fatto:
-- `roles.conf` → un modello: `base` (Qwen3.5-9B, thinking off), alternative `lite` (4B) e `ctf` (eccezione).
+- `roles.conf` → un modello: `base` (Qwen3.5-9B, thinking off), alternativa `lite` (4B).
 - Categorie `coding` e `sysadmin` + gruppo `shared`; add-on in `addons/` (registro: `addons/registry.toml`):
   `python`, `linux-commands`, più le skill piccole `arch-sysadmin`, `proxmox`, `docker`.
   Le skill grandi restano a OpenCode, catalogate per categoria nel `[catalog]` del registro.

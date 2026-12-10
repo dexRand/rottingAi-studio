@@ -4,7 +4,7 @@
 # install the router dependencies (Magika -> file/code detection).
 #
 #   ./ai setup              binaries + default model + router deps
-#   ./ai setup --all        + lite and ctf models
+#   ./ai setup --all        + lite model
 #   ./ai setup --no-router  skip the router venv
 #   ./ai setup --ocr        + LiteParse + OCRia-nano (opt-in, needs network)
 #
@@ -20,7 +20,7 @@ usage() {
 usage: ./ai setup [--all] [--no-router] [--ocr]
 
   (no flags)    llama-server check + default model + router deps
-  --all         also download base (9B) and ctf models
+  --all         also download base (9B) and lite models
   --no-router   skip the router venv
   --ocr         also install the optional document OCR backend
                 (LiteParse + OCRia-nano; off by default, needs network)

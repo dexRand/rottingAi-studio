@@ -139,9 +139,9 @@ cp .env.example .env                # adjust ports / API key if needed
 ./ai "prompt"              same, starting with this prompt; opens in a NEW terminal window
                          (--here = this terminal, -p = one shot, -a = auto mode: no approvals)
 ./ai chat                start model + router (if needed) + open the web UI
-./ai start [role]        start model + router only (role: base | lite | ctf)
+./ai start [role]        start model + router only (role: base | lite)
 ./ai stop                stop everything and free RAM
-./ai swap [role]         stop current model + start another (base | lite | ctf)
+./ai swap [role]         stop current model + start another (base | lite)
 ./ai status              model + router + RAM status
 ./ai logs [router]       follow the llama-server (or router) log
 ./ai cli [role]          terminal chat via llama-cli (no server, no router)
@@ -170,10 +170,11 @@ cp .env.example .env                # adjust ports / API key if needed
 |---|---|---|---|---|
 | `lite` | Qwen3.5-4B | Q4_K_M | 2.74 GB | **the default**: always on, fits 8 GB |
 | `base` | Qwen3.5-9B | Q4_K_M | 5.68 GB | heavier, higher quality (`./ai start base`) |
-| `ctf` | WhiteRabbitNeo-2.5 (Qwen2.5-Coder-7B) | Q4_K_M | 4.68 GB | rare exception: security / CTF, started explicitly |
 
 Only one runs at a time. `lite` is the default role; `base` is the heavier
 alternative, still to be confirmed with `./ai benchmark` on the target CPU.
+CTF/security work does **not** use a separate model: the router's `ctf` category
+injects the `ctf-triage` add-on and OpenCode loads the `ctf-*` skills.
 Models live **outside the repo** (`MODELS_DIR`, default `~/local-ai/models`);
 see `docs/models.md`.
 

@@ -53,7 +53,7 @@ mkdir -p "$OUT"
 
 # lib.sh sources roles.conf/.env but those assignments are not exported: pass
 # the alias map and port to the Python helpers explicitly.
-export BASE_ALIAS="${BASE_ALIAS:-}" LITE_ALIAS="${LITE_ALIAS:-}" CTF_ALIAS="${CTF_ALIAS:-}"
+export BASE_ALIAS="${BASE_ALIAS:-}" LITE_ALIAS="${LITE_ALIAS:-}"
 export LLAMA_PORT="${LLAMA_PORT:-8081}" LLAMA_API_KEY="${LLAMA_API_KEY:-}"
 
 # --- remember what to restore before stopping anything -----------------------

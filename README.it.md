@@ -139,9 +139,9 @@ cp .env.example .env                # porte / API key se serve
 ./ai "prompt"              uguale, partendo da questo prompt; si apre in una NUOVA finestra
                          (--here = questo terminale, -p = una sola risposta, -a = auto mode: niente conferme)
 ./ai chat                avvia modello + router (se serve) + apre la web UI
-./ai start [ruolo]       avvia solo modello + router (ruolo: base | lite | ctf)
+./ai start [ruolo]       avvia solo modello + router (ruolo: base | lite)
 ./ai stop                ferma tutto e libera la RAM
-./ai swap [ruolo]        ferma il modello attuale e ne avvia un altro (base | lite | ctf)
+./ai swap [ruolo]        ferma il modello attuale e ne avvia un altro (base | lite)
 ./ai status              stato modello + router + RAM
 ./ai logs [router]       segue il log di llama-server (o del router)
 ./ai cli [ruolo]         chat da terminale via llama-cli (senza server né router)
@@ -170,10 +170,11 @@ cp .env.example .env                # porte / API key se serve
 |---|---|---|---|---|
 | `lite` | Qwen3.5-4B | Q4_K_M | 2,74 GB | **il default**: sempre acceso, sta in 8 GB |
 | `base` | Qwen3.5-9B | Q4_K_M | 5,68 GB | più pesante, qualità maggiore (`./ai start base`) |
-| `ctf` | WhiteRabbitNeo-2.5 (Qwen2.5-Coder-7B) | Q4_K_M | 4,68 GB | eccezione rara: sicurezza / CTF, avviato esplicitamente |
 
 Ne gira uno alla volta. `lite` è il ruolo di default; `base` è l'alternativa
 più pesante, ancora da confermare con `./ai benchmark` sulla CPU di destinazione.
+Il lavoro CTF/security **non** usa un modello separato: la categoria `ctf` del
+router inietta l'add-on `ctf-triage` e OpenCode carica le skill `ctf-*`.
 I modelli stanno **fuori dalla repo** (`MODELS_DIR`, default `~/local-ai/models`);
 vedi `docs/models.md`.
 
@@ -242,7 +243,7 @@ rottingAi-studio/
 │   └── sysadmin/        # linux-commands.md
 ├── scripts/             # lib.sh, start/stop/status, install, download, benchmark, upgrade
 ├── config/
-│   ├── llama.cpp/roles.conf     # modello base (+ alternative lite / ctf)
+│   ├── llama.cpp/roles.conf     # modello base (+ alternativa lite)
 │   ├── router.toml              # backend, soglia, storico, budget token
 │   └── opencode/opencode.jsonc  # provider OpenCode -> router
 ├── .opencode/skills/    # 42 skill vendored

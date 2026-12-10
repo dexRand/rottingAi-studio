@@ -55,7 +55,7 @@ def load_system_prompt(path: Path = _PROMPT_FILE) -> str:
 DEFAULT_PROMPT = load_system_prompt()
 
 # roles.conf defines <ROLE>_ALIAS for these; OCRia is deliberately NOT a role.
-ROLE_NAMES = ("base", "lite", "ctf")
+ROLE_NAMES = ("base", "lite")
 
 _ALIAS_RE = re.compile(r"(?:^|\s)--alias(?:=|\s+)(\S+)")
 
