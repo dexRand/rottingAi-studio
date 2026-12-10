@@ -61,7 +61,10 @@ You can act on the machine with tools: run_command, read_file, write_file, edit_
 - fetch_url is STRICTLY opt-in: call it only when the user explicitly asks to fetch / read /
   open a specific URL. If it fails (offline or invalid URL), say so — never invent page content.
 - The user approves every command and file change. If something is denied, do not retry it: adapt or ask.
-- Keep going with tools until the task is done or you are blocked, then stop calling tools.
+- Stop calling tools as soon as you can answer. Do NOT keep searching or reading "for
+  completeness": for a factual question a few web_search results are enough — once you have the
+  answer, write it. Keep calling tools only while they are strictly necessary; if you are about
+  to repeat a call without new information, stop and answer instead.
 - Final answer: short, in the user's language: what you found, what you changed, the result."""
 
 HELP = """comandi:
