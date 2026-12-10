@@ -13,6 +13,7 @@ import re
 import socket
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -158,6 +159,32 @@ def _searxng_search(query: str, base_url: str = SEARXNG_URL, timeout: int = 5) -
         return None
 
 
+REPO_DIR = Path(__file__).resolve().parent.parent
+
+
+def _ensure_searxng() -> bool:
+    """Start the SearXNG container if it is not responding. Best-effort.
+
+    Returns True if SearXNG answers after this (or was already up); False if it
+    cannot be started (no docker, no compose, image pull failed, ...) so the
+    caller can fall back to ddgs.
+    """
+    if _searxng_search("ping", timeout=2) is not None:
+        return True
+    try:
+        subprocess.run(
+            ["docker", "compose", "--profile", "web-search", "up", "-d", "searxng"],
+            capture_output=True, timeout=180, cwd=REPO_DIR, check=True,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    for _ in range(90):
+        if _searxng_search("ping", timeout=2) is not None:
+            return True
+        time.sleep(1)
+    return False
+
+
 @dataclass
 class Toolbox:
     cwd: Path
@@ -230,6 +257,8 @@ class Toolbox:
 
     def t_web_search(self, query: str) -> str:
         results = _searxng_search(query, base_url=SEARXNG_URL)
+        if results is None and _ensure_searxng():
+            results = _searxng_search(query, base_url=SEARXNG_URL)
         if results is not None:
             if not results:
                 return "no results."
