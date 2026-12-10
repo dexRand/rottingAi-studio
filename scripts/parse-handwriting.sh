@@ -81,6 +81,8 @@ cleanup() {
   else
     echo "== no model was running before: stack left stopped"
   fi
+  # drop incomplete page transcriptions left by an interrupted run
+  rm -f "$HANDWRITING_STATE_DIR"/*/*.part.* 2>/dev/null || true
   rm -rf "$tmpdir"
   exit "$status"
 }
@@ -136,12 +138,30 @@ rebuild_doc() {
 }
 
 parse_one() {
-  local f="$1" base work page_list out page state page_file part i cached new missing
+  local f="$1" base work page_list out page state page_file part i cached new missing total_cached all_cached
   base="$(basename "${f%.*}")"
   work="$tmpdir/$base"
   mkdir -p "$work"
   state="$HANDWRITING_STATE_DIR/${base}-$(sha256sum "$f" | cut -d' ' -f1 | cut -c1-12)"
   mkdir -p "$state"
+  out="$OUT/$base.md"
+
+  # Fast path: if the page count is cached and every page is already done,
+  # rebuild the .md and skip the re-render (and the per-page round-trips).
+  if [ -s "$state/page-count" ]; then
+    total_cached="$(cat "$state/page-count")"
+    all_cached=1
+    for i in $(seq 1 "$total_cached"); do
+      [ -s "$state/$(printf 'page-%04d.md' "$i")" ] || { all_cached=0; break; }
+    done
+    if [ "$all_cached" = "1" ]; then
+      rebuild_doc "$state" "$out" "$total_cached"
+      echo "  ✓ $base.md ($total_cached pages, all cached)"
+      n=$((n+1))
+      return
+    fi
+  fi
+
   page_list="$work/pages"
   if ! "$PY" -m services.handwriting render "$f" "$work" >"$page_list"; then
     echo "  ✗ $f (render failed)" >&2
@@ -155,8 +175,10 @@ parse_one() {
     failed=1
     return
   fi
+  # remember the page count so a later rerun can skip the render entirely
+  printf '%s\n' "${#pages[@]}" > "$state/page-count"
+
   cached=0; new=0; missing=0
-  out="$OUT/$base.md"
   for i in $(seq 1 "${#pages[@]}"); do
     page="${pages[$((i - 1))]}"
     page_file="$state/$(printf 'page-%04d.md' "$i")"
