@@ -7,6 +7,8 @@
 # Swaps the running model for OCRia-1 (vision model, Q8_0 + mmproj) in
 # llama-server, transcribes one page/image per request at 300 DPI, then
 # restores the role that was running before (or leaves the stack stopped).
+# Pages are cached under runtime/handwriting/<doc>-<hash>/ and the final .md is
+# rebuilt from them; rerun the same command to resume an interrupted document.
 # The printed path (`./ai parse` without the flag) is unchanged: LiteParse +
 # OCRia-nano, no model swap.
 #
@@ -114,41 +116,78 @@ done
 }
 
 # --- one page/image per request, 300 DPI, collect Markdown -------------------
+# Assemble the final <doc>.md from the per-page files, in order. Called after
+# every completed page so an interrupted run still leaves a usable partial file.
+rebuild_doc() {
+  local state="$1" out="$2" total="$3" i page_file
+  {
+    for i in $(seq 1 "$total"); do
+      page_file="$state/$(printf 'page-%04d.md' "$i")"
+      if [ -s "$page_file" ]; then
+        printf '<!-- page %d -->\n\n' "$i"
+        cat "$page_file"
+        printf '\n'
+      else
+        printf '<!-- page %d: missing; rerun to retry -->\n\n' "$i"
+      fi
+    done
+  } > "$out.tmp"
+  mv "$out.tmp" "$out"
+}
+
 parse_one() {
-  local f="$1" base work page_list out ok page
+  local f="$1" base work page_list out page state page_file part i cached new missing
   base="$(basename "${f%.*}")"
   work="$tmpdir/$base"
   mkdir -p "$work"
+  state="$HANDWRITING_STATE_DIR/${base}-$(sha256sum "$f" | cut -d' ' -f1 | cut -c1-12)"
+  mkdir -p "$state"
   page_list="$work/pages"
   if ! "$PY" -m services.handwriting render "$f" "$work" >"$page_list"; then
     echo "  ✗ $f (render failed)" >&2
+    failed=1
     return
   fi
   # shellcheck disable=SC2034  # pages is filled by mapfile
   mapfile -t pages < "$page_list"
   if [ "${#pages[@]}" -eq 0 ]; then
     echo "  ✗ $f (no pages rendered)" >&2
+    failed=1
     return
   fi
+  cached=0; new=0; missing=0
   out="$OUT/$base.md"
-  : > "$out"
-  ok=1
-  for page in "${pages[@]}"; do
-    if ! "$PY" -m services.handwriting transcribe "$page" >>"$out"; then
-      echo "  ✗ $f (transcribe failed on $(basename "$page"))" >&2
-      ok=0
-      break
+  for i in $(seq 1 "${#pages[@]}"); do
+    page="${pages[$((i - 1))]}"
+    page_file="$state/$(printf 'page-%04d.md' "$i")"
+    if [ -s "$page_file" ]; then
+      cached=$((cached + 1))
+      continue
+    fi
+    part="$page_file.part.$$"
+    if "$PY" -m services.handwriting transcribe "$page" >"$part"; then
+      mv "$part" "$page_file"
+      new=$((new + 1))
+      rebuild_doc "$state" "$out" "${#pages[@]}"
+    else
+      rm -f "$part"
+      missing=$((missing + 1))
+      failed=1
+      echo "  ✗ $f page $i (transcribe failed; rerun to retry)" >&2
     fi
   done
-  if [ "$ok" = 1 ]; then
-    echo "  ✓ $base.md"
+  rebuild_doc "$state" "$out" "${#pages[@]}"
+
+  if [ "$missing" -eq 0 ]; then
+    echo "  ✓ $base.md (${#pages[@]} pages: $cached cached, $new new)"
     n=$((n+1))
   else
-    rm -f "$out"
+    echo "  ! $base.md (${#pages[@]} pages: $cached cached, $new new, $missing missing)" >&2
   fi
 }
 
 n=0
+failed=0
 if [ -d "$src" ]; then
   for f in "$src"/*; do
     [ -f "$f" ] || continue
@@ -162,3 +201,8 @@ else
 fi
 
 echo "parsed $n documenti → $OUT (handwriting)"
+echo "stato pagine: $HANDWRITING_STATE_DIR/ (rilancia lo stesso comando per riprendere)"
+if [ "$failed" -eq 1 ]; then
+  echo "alcune pagine mancano: rilancia lo stesso comando per riprendere" >&2
+  exit 1
+fi

@@ -36,6 +36,7 @@ OCRIA_MODEL="${OCRIA_MODEL:-OCRia-1-Q8_0.gguf}"
 OCRIA_MMPROJ="${OCRIA_MMPROJ:-mmproj-OCRia-1-f16.gguf}"
 OCRIA_ALIAS="${OCRIA_ALIAS:-ocria-1}"
 OCRIA_CTX="${OCRIA_CTX:-32768}"
+HANDWRITING_STATE_DIR="${HANDWRITING_STATE_DIR:-$RUNTIME_DIR/handwriting}"
 OCRIA_LOG_FILE="$RUNTIME_DIR/ocria-server.log"
 
 # Where clients connect: the router, or llama-server directly if disabled.

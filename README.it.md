@@ -123,7 +123,10 @@ cp .env.example .env                # porte / API key se serve
   `poppler-utils`; le immagini non PNG richiedono Pillow. Misurato su 4 thread
   CPU (default `THREADS_OCRIA=4`, swap incluso): ~4 min per una nota breve,
   ~7 min per una lettera manoscritta densa, ~7,2 GB di RAM di picco a 32K. Verifica locale:
-  `scripts/test-handwriting.sh`.
+  `scripts/test-handwriting.sh`. I documenti lunghi sono **ripristinabili**:
+  ogni pagina completata è salvata in `runtime/handwriting/`, il `.md` finale
+  viene ricomposto in ordine e rilanciando lo stesso comando salta le pagine
+  già fatte.
 - OCRia-1 richiede una build di llama.cpp del **24 novembre 2026 o successiva**
   (usa i tensori SSM fusi di qwen3.5). Una build precedente fallisce con
   `tensor 'blk.0.ssm_beta.weight' not found`; esegui `./ai upgrade runtime` per

@@ -123,7 +123,10 @@ cp .env.example .env                # adjust ports / API key if needed
   images need Pillow. Measured on 4 CPU threads (the default `THREADS_OCRIA=4`,
   swap included): ~4 min for a short note, ~7 min for a dense handwritten
   letter, ~7.2 GB peak RAM at 32K.
-  Verify locally with `scripts/test-handwriting.sh`.
+  Verify locally with `scripts/test-handwriting.sh`. Long documents are
+  **resumable**: each completed page is cached under `runtime/handwriting/`,
+  the final `.md` is rebuilt from the pages in order, and rerunning the same
+  command skips what is already done.
 - OCRia-1 needs a llama.cpp build from **2026-11-24 or newer** (it uses the
   merged qwen3.5 SSM tensors). An older checkout fails with
   `tensor 'blk.0.ssm_beta.weight' not found`; run `./ai upgrade runtime` to

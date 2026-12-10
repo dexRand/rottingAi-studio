@@ -23,6 +23,7 @@ PY="$(router_python)"
 DEFAULT_FIXTURE="$REPO_DIR/tests/fixtures/ocr/handwriting-letter-1853.png"
 FIXTURE="${1:-$DEFAULT_FIXTURE}"
 OUT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/test-handwriting.XXXXXX")"
+export HANDWRITING_STATE_DIR="$OUT_DIR/state"
 trap 'rm -rf "$OUT_DIR"' EXIT
 
 die() { echo "FAIL: $*" >&2; exit 1; }

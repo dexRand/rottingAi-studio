@@ -99,6 +99,13 @@ formato instabile.
   richiesta di 2 pagine può anche sforare il contesto. Il loop pagina-per-pagina
   in `parse-handwriting.sh` resta l'unica via affidabile: per documenti lunghi
   il costo resta ~4–7 min/pagina. Issue #77 chiusa come non pianificata.
+- **Ripresa per pagina (2026-12-10)**: ogni pagina completata è salvata in
+  `runtime/handwriting/<doc>-<hash>/page-N.md` (hash del file sorgente). Il
+  `.md` finale in `services/rag/docs/` viene ricomposto in ordine, con
+  `<!-- page N -->`; rilanciando lo stesso comando le pagine già fatte vengono
+  saltate e si riparte da quelle mancanti. Una pagina fallita lascia
+  `<!-- page N: missing -->` e viene ritentata al rerun. Per rifare tutto:
+  cancellare la directory di stato di quel documento.
 
 ## Modelli rimossi nel passaggio al modello unico
 
