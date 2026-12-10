@@ -113,7 +113,7 @@ cp .env.example .env                # porte / API key se serve
 
 - `./ai setup` è la scorciatoia: controlla il binario `llama-server`, scarica il
   modello di default e installa il venv del router. `./ai download --all` scarica
-  anche `base` (9B) e `ctf` (~13 GB totali). Aggiungi `--ocr` per installare il
+  anche `base` (9B) e `lite` (4B, ~8,4 GB totali). Aggiungi `--ocr` per installare il
   backend OCR opzionale per i documenti (LiteParse + OCRia-nano); è disattivato
   di default.
 - La scrittura a mano è un'eccezione rara, opt-in: `./ai download ocria` scarica

@@ -95,7 +95,8 @@ formato instabile.
 Prima c'erano sei ruoli con cambio di modello (`coder` Qwen2.5-Coder-7B,
 `general` Qwen3-8B, `fast` Qwen3.5-4B, `sysadmin` Qwen2.5-7B, `sysadmin-heavy`
 Gemma 3 12B, `ctf`). La specializzazione per compito ora la danno gli add-on;
-`fast` è diventato `lite`, `ctf` è rimasto come eccezione.
+`fast` è diventato `lite`, `ctf` è rimasto come eccezione fino al 2026-12-10,
+poi rimosso anche lui (la categoria `ctf` del router + le skill `ctf-*` restano).
 
 ## Perché NON altri runtime
 

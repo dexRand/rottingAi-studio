@@ -8,7 +8,7 @@
 | `router failed to start` | porta occupata / errore Python | `./ai logs router`; `ss -tlpn \| grep 8080` |
 | il router non aggiunge add-on | punteggio sotto soglia / parole chiave mancanti | `./ai route "..." --show`; aggiungi keyword in `addons/registry.toml` |
 | 502 dal router | llama-server non partito o ancora in caricamento | `./ai status`; `./ai logs` |
-| `unknown role` | ruolo non valido | ruoli: `base lite ctf` |
+| `unknown role` | ruolo non valido | ruoli: `base lite` |
 | endpoint non risponde | server non avviato | `./ai start`; `./ai logs` |
 | OpenCode "model unavailable" | alias non allineati | `--alias` in `start.sh` deve combaciare con `modelID` in `opencode.jsonc` |
 | t/s bassi / PC bloccato | troppi thread (SMT) o swap | ridurre `THREADS` (4); contesto più basso; chiudere app pesanti; provare `lite` |

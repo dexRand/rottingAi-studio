@@ -114,7 +114,7 @@ cp .env.example .env                # adjust ports / API key if needed
 
 - `./ai setup` is the one-shot shortcut: checks the llama-server binary, downloads
   the default model and installs the router venv. `./ai download --all` also
-  fetches `base` (9B) and `ctf` (~13 GB total). Add `--ocr` to install the
+  fetches `base` (9B) and `lite` (4B, ~8.4 GB total). Add `--ocr` to install the
   optional document OCR backend (LiteParse + OCRia-nano); it is off by default.
 - Handwriting is a rare opt-in exception: `./ai download ocria` fetches OCRia-1
   (Q8_0 5.16 GB + mmproj 0.67 GB, ~5.8 GB total, modified OpenRAIL-M). `./ai parse <file> --handwriting`
@@ -244,7 +244,7 @@ rottingAi-studio/
 │   └── sysadmin/        # linux-commands.md
 ├── scripts/             # lib.sh, start/stop/status, install, download, benchmark, upgrade
 ├── config/
-│   ├── llama.cpp/roles.conf     # base model (+ lite / ctf alternatives)
+│   ├── llama.cpp/roles.conf     # base model (+ lite alternative)
 │   ├── router.toml              # backend, threshold, history, token budget
 │   └── opencode/opencode.jsonc  # OpenCode provider -> router
 ├── .opencode/skills/    # 42 vendored skills
