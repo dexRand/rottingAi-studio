@@ -175,7 +175,9 @@ cp .env.example .env                # adjust ports / API key if needed
 | `base` | Qwen3.5-9B | Q4_K_M | 5.68 GB | heavier, higher quality (`./ai start base`) |
 
 Only one runs at a time. `lite` is the default role; `base` is the heavier
-alternative, still to be confirmed with `./ai benchmark` on the target CPU.
+alternative: on the dev CPU (i5-8350U, 4 threads) it measured ~3.3 t/s
+generation vs ~5.2 t/s for `lite` (`pp512` 14.6 vs 25.9 t/s). Still to be
+confirmed on the target CPU.
 CTF/security work does **not** use a separate model: the router's `ctf` category
 injects the `ctf-triage` add-on and OpenCode loads the `ctf-*` skills.
 Models live **outside the repo** (`MODELS_DIR`, default `~/local-ai/models`);

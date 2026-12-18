@@ -161,4 +161,6 @@ tenerlo sperimentale.
 - Ripiego: tool con cui il modello base chiede un add-on mancante.
 - LoRA come add-on, solo se misurato necessario (cambiarle invalida la cache KV:
   solo a inizio sessione).
-- Benchmark di Qwen3.5-9B vs 4B sulla CPU di destinazione.
+- Benchmark di Qwen3.5-9B vs 4B sulla CPU di destinazione: fatto su i5-8350U il
+  2026-12-18 (4B ~1,8× prompt / ~1,6× generazione del 9B; 4 thread basta),
+  manca la conferma sulla CPU target.

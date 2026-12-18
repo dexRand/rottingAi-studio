@@ -11,12 +11,14 @@ sempre caricato**, tool calling nativo, italiano, licenze permissive.
   coding, sysadmin e chat insieme, con la specializzazione data dagli add-on.
 - **Thinking spento** di default (`BASE_REASONING="off"` in `roles.conf`): su CPU
   i token di ragionamento costano troppo per l'uso quotidiano.
-- Da **confermare con benchmark** sulla CPU di destinazione:
-  `./ai benchmark base "4 6 8"`.
+- Misurato il 2026-12-18 su i5-8350U (build `33aeb17`, `llama-bench`): **14,59
+  t/s** prompt (`pp512`) e **3,34 t/s** generazione (`tg128`) a 4 thread;
+  13,69 / 3,36 a 8 thread. Da confermare sulla CPU di destinazione.
 
 ## Alternative (al posto di `base`, mai insieme)
 
-- **`lite` — Qwen3.5-4B Q4_K_M** (2,74 GB): stessa famiglia, ~2× più veloce.
+- **`lite` — Qwen3.5-4B Q4_K_M** (2,74 GB): stessa famiglia, più veloce
+  (~1,8× in prompt, ~1,6× in generazione a 4 thread: 25,85 / 5,19 t/s).
   Per macchine più deboli o se il 9B risulta troppo lento.
 
 Il lavoro CTF/security non usa un modello separato: il router instrada sulla
@@ -124,10 +126,19 @@ poi rimosso anche lui (la categoria `ctf` del router + le skill `ctf-*` restano)
   (UD-*) restano un'opzione (qualità per bit, non velocità).
 - Modelli > 12B: non stanno nel budget RAM senza swap massiccio.
 
-## Stime di velocità (da verificare con benchmark reale)
+## Benchmark misurato (2026-12-18, i5-8350U)
 
-Generazione memory-bound: t/s ≈ banda RAM effettiva / dimensione del modello.
-Con DDR4 dual-channel (~27–30 GB/s): 9B-Q4 ≈ 4–5 t/s, 4B-Q4 ≈ 9–11 t/s. Con
-DDR5/LPDDR5 (es. Core Ultra) circa il doppio.
-Il prefill su contesti grandi resta la parte lenta: proprio per questo il
-router non deve mai invalidare la cache KV.
+`llama-bench -p 512 -n 128 -r 3`, build `33aeb17`:
+
+| Modello | Thread | `pp512` (t/s) | `tg128` (t/s) |
+|---|---:|---:|---:|
+| Qwen3.5-9B Q4_K_M | 4 | 14,59 ± 0,10 | 3,34 ± 0,02 |
+| Qwen3.5-9B Q4_K_M | 8 | 13,69 ± 0,14 | 3,36 ± 0,02 |
+| Qwen3.5-4B Q4_K_M | 4 | 25,85 ± 0,55 | 5,19 ± 0,05 |
+| Qwen3.5-4B Q4_K_M | 8 | 24,96 ± 0,16 | 5,61 ± 0,06 |
+
+Il 4B è ~1,8× più veloce in prompt e ~1,6× in generazione a 4 thread. I 4
+thread bastano (anzi, sono migliori per il prompt processing del 9B): il
+default `THREADS=4` è confermato. Generazione memory-bound: il prefill su
+contesti grandi resta la parte lenta, per questo il router non deve mai
+invalidare la cache KV. Da confermare sulla CPU di destinazione.

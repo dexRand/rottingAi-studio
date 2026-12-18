@@ -98,4 +98,4 @@ Aggiunto dopo la prova dal vivo (Qwen3.5-9B su Core Ultra 7 255U: prefill ~21 t/
 Da fare:
 - Più esempi reali (soprattutto coding) → migliorare il classificatore addestrato (oggi baseline `tfidf`; poi mmBERT-small / SetFit). Misura 2026-12-09: keywords 19/30 (63%), tfidf CV 0,61: non basta ancora.
 - Tool di ripiego per chiedere un add-on mancante; LoRA solo se misurato necessario.
-- Benchmark di Qwen3.5-9B vs 4B sulla CPU di destinazione; prova end-to-end con il modello vero.
+- Benchmark di Qwen3.5-9B vs 4B sulla CPU di destinazione: fatto su i5-8350U il 2026-12-18 (4 thread: 9B pp512 14,59 / tg128 3,34; 4B 25,85 / 5,19 → 4B ~1,8×/1,6×). Manca la conferma sulla CPU target; prova end-to-end con il modello vero.
