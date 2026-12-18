@@ -138,7 +138,9 @@ poi rimosso anche lui (la categoria `ctf` del router + le skill `ctf-*` restano)
 | Qwen3.5-4B Q4_K_M | 8 | 24,96 ± 0,16 | 5,61 ± 0,06 |
 
 Il 4B è ~1,8× più veloce in prompt e ~1,6× in generazione a 4 thread. I 4
-thread bastano (anzi, sono migliori per il prompt processing del 9B): il
-default `THREADS=4` è confermato. Generazione memory-bound: il prefill su
-contesti grandi resta la parte lenta, per questo il router non deve mai
-invalidare la cache KV. Da confermare sulla CPU di destinazione.
+thread bastano (anzi, sono migliori per il prompt processing del 9B): su questa
+macchina il default è 4. Il default `THREADS` è **auto** (core fisici, non
+SMT, max 8): su una CPU con più core fisici si adatta da solo; override in
+`.env` se serve. Generazione memory-bound: il prefill su contesti grandi resta
+la parte lenta, per questo il router non deve mai invalidare la cache KV. Da
+confermare sulla CPU di destinazione.

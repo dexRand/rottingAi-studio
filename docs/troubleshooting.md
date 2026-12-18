@@ -11,7 +11,7 @@
 | `unknown role` | ruolo non valido | ruoli: `base lite` |
 | endpoint non risponde | server non avviato | `./ai start`; `./ai logs` |
 | OpenCode "model unavailable" | alias non allineati | `--alias` in `start.sh` deve combaciare con `modelID` in `opencode.jsonc` |
-| t/s bassi / PC bloccato | troppi thread (SMT) o swap | ridurre `THREADS` (4); contesto più basso; chiudere app pesanti; provare `lite` |
+| t/s bassi / PC bloccato | troppi thread (SMT) o swap | ridurre `THREADS` (default = core fisici, max 8); contesto più basso; chiudere app pesanti; provare `lite` |
 | RAM saturata | modello 9B + Docker / app pesanti | `./ai stop`; usare `lite` (4B) |
 | checksum mismatch | download interrotto/corrotto | ri-scaricare; `sha256sum -c SHA256SUMS` |
 | `tensor 'blk.0.ssm_beta.weight' not found` (OCRia-1) | llama.cpp troppo vecchio per il GGUF qwen35 | `./ai upgrade runtime` (serve >= `33aeb17`, 2026-11-24) |

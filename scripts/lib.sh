@@ -11,6 +11,24 @@ source "$REPO_DIR/config/llama.cpp/roles.conf"
 
 MODELS_DIR="${MODELS_DIR:-$HOME/local-ai/models}"
 
+# Default CPU threads: physical cores (not SMT), capped at 8. On the 4-core
+# i5-8350U this gives 4 (measured better than 8 for prompt processing); a
+# bigger machine gets more threads automatically unless .env pins THREADS.
+detect_threads() {
+  local cores=""
+  if command -v lscpu >/dev/null 2>&1; then
+    cores="$(lscpu -p=Core,Socket 2>/dev/null | grep -v '^#' | sort -u | wc -l)" || cores=""
+  fi
+  if ! [[ "${cores:-}" =~ ^[0-9]+$ ]] || [ "$cores" -lt 1 ]; then
+    cores="$(nproc --all 2>/dev/null || echo 4)"
+  fi
+  if [ "$cores" -gt 8 ]; then
+    cores=8
+  fi
+  echo "$cores"
+}
+THREADS="${THREADS:-$(detect_threads)}"
+
 # Public endpoint = the router proxy. llama-server stays internal on localhost.
 ROUTER_ENABLED="${ROUTER_ENABLED:-1}"
 ROUTER_HOST="${ROUTER_HOST:-${LLAMA_HOST:-127.0.0.1}}"   # LLAMA_HOST: pre-router .env files
